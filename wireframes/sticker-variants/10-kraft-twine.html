@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>10 Kraft & Twine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --kraft-1:#a78250;--kraft-2:#8b6740;--kraft-3:#c69768;
+    --tag:#cfa371;--paper:#f5ecd9;--ink:#231708;--mute:#7a5e3e;
+    --twine:#5a3e1f;--accent:#1c3d5a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:30px 0 60px;
+    font-family:"Shippori Mincho","Special Elite",serif;
+    color:var(--ink);min-height:100vh;
+    background:
+      radial-gradient(circle 1px at 20% 30%, rgba(0,0,0,.18) 1px, transparent 1.5px),
+      radial-gradient(circle .8px at 70% 60%, rgba(0,0,0,.15) 1px, transparent 1.5px),
+      radial-gradient(circle 1.2px at 40% 80%, rgba(0,0,0,.12) 1px, transparent 1.5px),
+      repeating-linear-gradient(0deg, transparent 0 1px, rgba(0,0,0,.025) 1px 2px),
+      linear-gradient(135deg, var(--kraft-3), var(--kraft-1) 50%, var(--kraft-2));
+    background-size:18px 18px, 14px 14px, 22px 22px, auto, auto;
+  }
+  .container{max-width:420px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:34px}
+
+  .hd{display:flex;justify-content:space-between;align-items:flex-end;color:var(--paper);padding-bottom:10px;border-bottom:1px solid var(--paper)}
+  .hd__loc{font-family:"Special Elite";font-size:20px;letter-spacing:.04em}
+  .hd__sub{font-family:"Special Elite";font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--paper);opacity:.75;margin-top:4px}
+  .hd__time{text-align:right;font-family:"Special Elite";font-size:15px}
+  .hd__time small{display:block;font-size:10px;letter-spacing:.25em;text-transform:uppercase;opacity:.75;margin-bottom:2px}
+
+  /* 紙＋紐結び */
+  .sheet{position:relative;padding-top:14px}
+  .sheet::before{ /* 紐（横一直線） */
+    content:"";position:absolute;top:8px;left:-6px;right:-6px;height:2px;
+    background:repeating-linear-gradient(90deg, var(--twine) 0 4px, #7a5530 4px 7px);
+    box-shadow:0 1px 2px rgba(0,0,0,.3);
+    z-index:3;
+  }
+  .sheet::after{ /* 紐の結び目 */
+    content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%) rotate(45deg);
+    width:14px;height:8px;background:var(--twine);
+    border-radius:50%;
+    box-shadow:0 1px 2px rgba(0,0,0,.4), inset 0 -1px 0 rgba(0,0,0,.3);
+    z-index:4;
+  }
+  .card{
+    background:var(--paper);
+    padding:24px 22px;
+    box-shadow:0 8px 18px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.2);
+    position:relative;
+  }
+  .sheet:nth-of-type(1) .card{transform:rotate(-.3deg)}
+  .sheet:nth-of-type(3) .card{transform:rotate(.4deg)}
+
+  .eyebrow{font-family:"Special Elite";font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  .card__title{margin:0 0 14px;font-family:"Cormorant Garamond";font-weight:700;font-size:24px;letter-spacing:.01em}
+
+  /* Verdict — 荷札タグ */
+  .v-row-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .v-rank{font-family:"Cormorant Garamond";font-weight:700;font-size:30px;line-height:1.15;margin:0;letter-spacing:-.01em;flex:1}
+  .v-rank em{font-style:italic;color:var(--accent)}
+  .v-shipping-tag{
+    flex-shrink:0;width:78px;
+    background:var(--tag);
+    padding:14px 8px 10px;text-align:center;
+    box-shadow:0 3px 6px rgba(0,0,0,.3);
+    position:relative;
+    border:1px dashed var(--twine);
+    transform:rotate(4deg);
+  }
+  .v-shipping-tag::before{ /* タグの穴 */
+    content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);
+    width:8px;height:8px;border-radius:50%;background:var(--kraft-2);
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.5);
+  }
+  .v-shipping-tag::after{ /* タグの紐 */
+    content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(8deg);
+    width:2px;height:18px;background:var(--twine);
+  }
+  .v-shipping-tag .lb{font-family:"Special Elite";font-size:10px;letter-spacing:.3em;color:var(--ink);margin-top:8px;display:block}
+  .v-shipping-tag .vl{font-family:"Cormorant Garamond";font-weight:700;font-size:22px;line-height:1.1;color:var(--ink);letter-spacing:.05em;display:block;margin-top:2px}
+
+  .v-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:14px;border-top:1px dashed var(--mute);padding-top:12px}
+  .v-score-label{font-family:"Special Elite";font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+  .v-score-num{font-family:"Cormorant Garamond";font-weight:700;font-size:60px;line-height:.9;color:var(--accent);letter-spacing:-.02em}
+  .v-of{font-family:"Special Elite";font-size:13px;color:var(--mute);margin-left:4px}
+  .v-weather{text-align:right;font-family:"Cormorant Garamond";font-weight:700;font-size:18px}
+  .v-weather small{display:block;font-family:"Special Elite";font-size:10px;color:var(--mute);letter-spacing:.25em;text-transform:uppercase;margin-bottom:2px}
+
+  .v-advice{margin-top:14px;padding-top:12px;border-top:1px dashed var(--mute);display:flex;flex-direction:column;gap:8px}
+  .v-advice-item{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:baseline;font-size:13px;line-height:1.7}
+  .v-advice-item .mk{font-family:"Special Elite";color:var(--accent);font-size:14px;letter-spacing:.05em}
+
+  .dry-row{
+    display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:baseline;
+    padding:10px 0;border-bottom:1px dashed var(--mute);font-size:13px;
+  }
+  .dry-row:last-of-type{border-bottom:none}
+  .dry-num{font-family:"Special Elite";font-size:13px;color:var(--accent);width:24px;letter-spacing:.05em}
+  .dry-h{font-family:"Cormorant Garamond";font-weight:700;font-size:24px;letter-spacing:-.01em}
+  .dry-h small{font-family:"Special Elite";font-size:11px;color:var(--mute);margin-left:2px;letter-spacing:.05em}
+  .dry-t{font-family:"Special Elite";font-size:11px;color:var(--mute);letter-spacing:.1em}
+  .dry-note{margin-top:10px;font-family:"Special Elite";font-size:10px;color:var(--mute);line-height:1.6}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--mute);border-left:1px solid var(--mute)}
+  .mt{padding:10px 12px;border-right:1px solid var(--mute);border-bottom:1px solid var(--mute)}
+  .mt-l{font-family:"Special Elite";font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent)}
+  .mt-v{margin-top:4px;font-family:"Cormorant Garamond";font-weight:700;font-size:24px;line-height:1;letter-spacing:-.01em}
+  .mt-s{font-family:"Special Elite";font-size:11px;color:var(--mute);margin-left:4px;letter-spacing:.05em}
+  .mt-note{grid-column:1/-1;font-family:"Special Elite";font-size:10px;color:var(--mute);padding:6px 12px;border-right:none}
+
+  .sub-title{margin:18px 0 10px;display:flex;align-items:center;gap:12px}
+  .sub-title::before, .sub-title::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg, var(--mute) 0 4px, transparent 4px 7px)}
+  .sub-title span{font-family:"Special Elite";font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--accent)}
+
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--mute);border-left:1px solid var(--mute)}
+  .tc{padding:10px 6px;border-right:1px solid var(--mute);border-bottom:1px solid var(--mute);text-align:center;display:flex;flex-direction:column;gap:4px}
+  .tc-t{font-family:"Special Elite";font-size:10px;letter-spacing:.2em;color:var(--mute)}
+  .tc-w{font-size:14px;font-weight:700}
+  .tc-tm{font-family:"Cormorant Garamond";font-weight:700;font-size:22px;line-height:1}
+  .tc-p{font-family:"Special Elite";font-size:11px;color:var(--accent);letter-spacing:.05em}
+  .tc-h{font-family:"Special Elite";font-size:10px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hd">
+    <div>
+      <div class="hd__loc">Lanvisor — Parcel №13</div>
+      <div class="hd__sub">From Tokyo / Shinjuku</div>
+    </div>
+    <div class="hd__time"><small>Posted</small>13:45</div>
+  </header>
+
+  <div class="sheet">
+    <section class="card">
+      <p class="eyebrow">Today's Verdict</p>
+      <div class="v-row-top">
+        <h1 class="v-rank">本日、外干しに <em>適す。</em></h1>
+        <div class="v-shipping-tag">
+          <span class="lb">Verdict</span>
+          <span class="vl">Pass</span>
+        </div>
+      </div>
+      <div class="v-row">
+        <div>
+          <div class="v-score-label">Score</div>
+          <span class="v-score-num">85</span><span class="v-of">/ 100</span>
+        </div>
+        <div class="v-weather"><small>Sky</small>晴 / Clear</div>
+      </div>
+      <div class="v-advice">
+        <div class="v-advice-item"><span class="mk">[01]</span><span>適度な風があり、乾燥が促進されます。</span></div>
+        <div class="v-advice-item"><span class="mk">[02]</span><span>日差しが強く、外干しに最適な条件です。</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sheet">
+    <section class="card">
+      <p class="eyebrow">Dry Time</p>
+      <h2 class="card__title">乾燥時間の目安</h2>
+      <div>
+        <div class="dry-row"><span class="dry-num">[01]</span><span>Tシャツ・薄手</span><span><span class="dry-h">1.7</span><small>h</small></span><span class="dry-t">15:25</span></div>
+        <div class="dry-row"><span class="dry-num">[02]</span><span>綿シャツ</span><span><span class="dry-h">2.2</span><small>h</small></span><span class="dry-t">15:55</span></div>
+        <div class="dry-row"><span class="dry-num">[03]</span><span>タオル</span><span><span class="dry-h">2.6</span><small>h</small></span><span class="dry-t">16:20</span></div>
+        <div class="dry-row"><span class="dry-num">[04]</span><span>シーツ</span><span><span class="dry-h">3.4</span><small>h</small></span><span class="dry-t">17:10</span></div>
+        <div class="dry-row"><span class="dry-num">[05]</span><span>ジーンズ・厚手</span><span><span class="dry-h">4.3</span><small>h</small></span><span class="dry-t">18:00</span></div>
+        <div class="dry-row"><span class="dry-num">[06]</span><span>ニット・セーター</span><span><span class="dry-h">5.2</span><small>h</small></span><span class="dry-t">19:00</span></div>
+      </div>
+      <p class="dry-note">※ 素材・厚み・干し方によって異なります。</p>
+    </section>
+  </div>
+
+  <div class="sheet">
+    <section class="card">
+      <p class="eyebrow">Atmosphere</p>
+      <h2 class="card__title">現在の気象</h2>
+      <div class="metrics">
+        <div class="mt"><div class="mt-l">Temp / 気温</div><div class="mt-v">22°<span class="mt-s">体感 21°</span></div></div>
+        <div class="mt"><div class="mt-l">Humid / 湿度</div><div class="mt-v">55<span class="mt-s">%</span></div></div>
+        <div class="mt"><div class="mt-l">Wind / 風</div><div class="mt-v">5<span class="mt-s">m/s SW</span></div></div>
+        <div class="mt"><div class="mt-l">PoP / 降水</div><div class="mt-v">10<span class="mt-s">%</span></div></div>
+        <div class="mt"><div class="mt-l">UV</div><div class="mt-v">5</div></div>
+        <div class="mt"><div class="mt-l">Cloud / 雲量</div><div class="mt-v">30<span class="mt-s">%</span></div></div>
+        <div class="mt"><div class="mt-l">Sun / 日照</div><div class="mt-v">55<span class="mt-s">分/h</span></div></div>
+        <div class="mt"><div class="mt-l">Pollen / 花粉</div><div class="mt-v">やや低</div></div>
+        <p class="mt-note">※ 花粉は推定値です。</p>
+      </div>
+      <div class="sub-title"><span>Next 3 Hours</span></div>
+      <div class="timeline">
+        <div class="tc"><div class="tc-t">13:00</div><div class="tc-w">晴</div><div class="tc-tm">22°</div><div class="tc-p">10%</div><div class="tc-h">湿55</div></div>
+        <div class="tc"><div class="tc-t">14:00</div><div class="tc-w">晴</div><div class="tc-tm">23°</div><div class="tc-p">15%</div><div class="tc-h">湿55</div></div>
+        <div class="tc"><div class="tc-t">15:00</div><div class="tc-w">薄曇</div><div class="tc-tm">23°</div><div class="tc-p">20%</div><div class="tc-h">湿60</div></div>
+        <div class="tc"><div class="tc-t">16:00</div><div class="tc-w">薄曇</div><div class="tc-tm">22°</div><div class="tc-p">20%</div><div class="tc-h">湿60</div></div>
+      </div>
+    </section>
+  </div>
+
+</div>
+</body>
+</html>

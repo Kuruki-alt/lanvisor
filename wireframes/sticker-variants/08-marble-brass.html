@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>08 Marble & Brass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --marble-1:#f7f5f1;--marble-2:#ebe8e2;--marble-3:#dad6cc;
+    --vein:#9c9892;--paper:#fbfaf7;--ink:#1f1d1a;--mute:#7a7670;
+    --brass:#a07d3c;--brass-2:#7d5e25;--brass-light:#c9a865;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:30px 0 60px;
+    font-family:"Cormorant Garamond","Shippori Mincho",serif;
+    color:var(--ink);min-height:100vh;
+    background:
+      radial-gradient(ellipse 300px 200px at 20% 20%, rgba(218,214,204,.6), transparent 70%),
+      radial-gradient(ellipse 250px 180px at 80% 70%, rgba(156,152,146,.3), transparent 70%),
+      linear-gradient(125deg, var(--marble-1) 0%, var(--marble-2) 40%, var(--marble-1) 60%, var(--marble-3) 100%);
+  }
+  /* 大理石の脈 */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;
+    background:
+      linear-gradient(110deg, transparent 30%, rgba(156,152,146,.25) 31%, transparent 32%, transparent 50%, rgba(156,152,146,.18) 51%, transparent 52%),
+      linear-gradient(75deg, transparent 60%, rgba(156,152,146,.15) 61%, transparent 62%);
+    background-size:100% 100%;
+  }
+  .container{max-width:420px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:30px;position:relative;z-index:2}
+
+  .hd{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;border-bottom:1px solid var(--brass)}
+  .hd__loc{font-family:"Cormorant Garamond";font-weight:500;font-size:26px;letter-spacing:.06em;color:var(--ink)}
+  .hd__sub{font-family:"Inter";font-size:9px;letter-spacing:.45em;text-transform:uppercase;color:var(--brass-2);margin-top:2px;font-weight:500}
+  .hd__time{text-align:right;font-family:"Cormorant Garamond";font-size:16px;font-style:italic}
+  .hd__time small{display:block;font-family:"Inter";font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:var(--brass-2);margin-bottom:2px;font-style:normal;font-weight:500}
+
+  /* 紙＋真鍮プレート */
+  .sheet{position:relative;padding-top:18px}
+  .sheet::before{ /* 真鍮プレート（横長矩形） */
+    content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:60px;height:14px;
+    background:linear-gradient(180deg, var(--brass-light), var(--brass) 50%, var(--brass-2));
+    box-shadow:0 2px 4px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(0,0,0,.3);
+    z-index:3;
+  }
+  .sheet::after{ /* プレートのネジ穴2点 */
+    content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);
+    width:48px;height:4px;
+    background:
+      radial-gradient(circle 1.5px at 4px 50%, var(--brass-2) 1px, transparent 2px),
+      radial-gradient(circle 1.5px at 44px 50%, var(--brass-2) 1px, transparent 2px);
+    z-index:4;
+  }
+  .card{
+    background:var(--paper);
+    padding:26px 24px;
+    box-shadow:0 8px 20px rgba(0,0,0,.18), 0 1px 3px rgba(0,0,0,.1);
+    position:relative;
+  }
+
+  .eyebrow{font-family:"Inter";font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--brass-2);margin:0 0 10px;font-weight:500}
+  .card__title{margin:0 0 16px;font-family:"Cormorant Garamond";font-weight:500;font-size:24px;letter-spacing:.04em}
+
+  /* Verdict — 刻印プレート */
+  .v-rank{font-family:"Cormorant Garamond";font-weight:400;font-size:34px;line-height:1.15;margin:0 0 10px;letter-spacing:-.005em}
+  .v-rank em{font-style:italic;color:var(--brass-2)}
+  .v-engrave{
+    display:inline-block;margin-top:6px;padding:8px 22px;
+    background:linear-gradient(180deg, var(--brass-light), var(--brass) 60%, var(--brass-2));
+    color:#fbfaf7;
+    font-family:"Cormorant Garamond";font-weight:500;font-size:11px;letter-spacing:.5em;text-transform:uppercase;
+    box-shadow:0 2px 5px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(0,0,0,.3);
+    text-shadow:0 1px 0 rgba(0,0,0,.25);
+  }
+  .v-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:18px;border-top:1px solid var(--vein);padding-top:14px}
+  .v-score-label{font-family:"Inter";font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--mute);font-weight:500}
+  .v-score-num{font-family:"Cormorant Garamond";font-weight:400;font-size:72px;line-height:.85;letter-spacing:-.03em}
+  .v-of{font-family:"Cormorant Garamond";font-style:italic;font-size:14px;color:var(--mute);margin-left:4px}
+  .v-weather{text-align:right;font-family:"Cormorant Garamond";font-weight:500;font-size:18px}
+  .v-weather small{display:block;font-family:"Inter";font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--mute);font-weight:500;margin-bottom:2px}
+
+  .v-advice{margin-top:14px;padding-top:12px;border-top:1px solid var(--vein);display:flex;flex-direction:column;gap:8px}
+  .v-advice-item{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:baseline;font-size:13px;line-height:1.75}
+  .v-advice-item .mk{font-family:"Cormorant Garamond";font-style:italic;color:var(--brass-2);font-size:16px}
+
+  .dry-row{
+    display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:baseline;
+    padding:10px 0;border-bottom:1px solid var(--vein);font-size:13px;
+  }
+  .dry-row:last-of-type{border-bottom:none}
+  .dry-num{font-family:"Cormorant Garamond";font-style:italic;font-size:14px;color:var(--brass-2);width:24px}
+  .dry-h{font-family:"Cormorant Garamond";font-weight:500;font-size:24px;letter-spacing:-.01em}
+  .dry-h small{font-family:"Inter";font-size:10px;color:var(--mute);font-weight:500;margin-left:2px;letter-spacing:.1em;text-transform:uppercase}
+  .dry-t{font-family:"Inter";font-size:11px;color:var(--mute);font-weight:500;letter-spacing:.1em}
+  .dry-note{margin-top:10px;font-family:"Inter";font-size:10px;color:var(--mute);line-height:1.6}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--vein);border-left:1px solid var(--vein)}
+  .mt{padding:12px;border-right:1px solid var(--vein);border-bottom:1px solid var(--vein)}
+  .mt-l{font-family:"Inter";font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--brass-2);font-weight:500}
+  .mt-v{margin-top:6px;font-family:"Cormorant Garamond";font-weight:500;font-size:26px;line-height:.95;letter-spacing:-.01em}
+  .mt-s{font-family:"Inter";font-size:11px;color:var(--mute);margin-left:4px;font-weight:500;letter-spacing:.05em}
+  .mt-note{grid-column:1/-1;font-family:"Inter";font-size:10px;color:var(--mute);padding:8px 12px;border-right:none}
+
+  .sub-title{margin:20px 0 12px;display:flex;align-items:center;gap:14px}
+  .sub-title::before, .sub-title::after{content:"";flex:1;height:1px;background:var(--brass)}
+  .sub-title span{font-family:"Inter";font-size:9px;letter-spacing:.5em;text-transform:uppercase;color:var(--brass-2);font-weight:500}
+
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--vein);border-left:1px solid var(--vein)}
+  .tc{padding:12px 6px;border-right:1px solid var(--vein);border-bottom:1px solid var(--vein);text-align:center;display:flex;flex-direction:column;gap:5px}
+  .tc-t{font-family:"Inter";font-size:9px;letter-spacing:.25em;color:var(--mute);font-weight:500}
+  .tc-w{font-family:"Shippori Mincho";font-size:14px;font-weight:500}
+  .tc-tm{font-family:"Cormorant Garamond";font-weight:500;font-size:22px;line-height:1}
+  .tc-p{font-family:"Cormorant Garamond";font-style:italic;font-size:12px;color:var(--brass-2)}
+  .tc-h{font-family:"Inter";font-size:9px;color:var(--mute);font-weight:500}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hd">
+    <div>
+      <div class="hd__loc">Lanvisor</div>
+      <div class="hd__sub">Tokyo / Shinjuku — Atelier №13</div>
+    </div>
+    <div class="hd__time"><small>Updated</small>13:45</div>
+  </header>
+
+  <div class="sheet">
+    <section class="card">
+      <p class="eyebrow">Today's Verdict</p>
+      <h1 class="v-rank">本日は外干しに <em>最適。</em></h1>
+      <span class="v-engrave">Approved</span>
+      <div class="v-row">
+        <div>
+          <div class="v-score-label">Score</div>
+          <span class="v-score-num">85</span><span class="v-of">/ 100</span>
+        </div>
+        <div class="v-weather"><small>Sky</small>Clear</div>
+      </div>
+      <div class="v-advice">
+        <div class="v-advice-item"><span class="mk">i.</span><span>適度な風があり、乾燥が促進されます。</span></div>
+        <div class="v-advice-item"><span class="mk">ii.</span><span>日差しが強く、外干しに最適な条件です。</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sheet">
+    <section class="card">
+      <p class="eyebrow">Dry Time</p>
+      <h2 class="card__title">乾燥時間の目安</h2>
+      <div>
+        <div class="dry-row"><span class="dry-num">i.</span><span>Tシャツ・薄手</span><span><span class="dry-h">1.7</span><small>h</small></span><span class="dry-t">15:25</span></div>
+        <div class="dry-row"><span class="dry-num">ii.</span><span>綿シャツ</span><span><span class="dry-h">2.2</span><small>h</small></span><span class="dry-t">15:55</span></div>
+        <div class="dry-row"><span class="dry-num">iii.</span><span>タオル</span><span><span class="dry-h">2.6</span><small>h</small></span><span class="dry-t">16:20</span></div>
+        <div class="dry-row"><span class="dry-num">iv.</span><span>シーツ</span><span><span class="dry-h">3.4</span><small>h</small></span><span class="dry-t">17:10</span></div>
+        <div class="dry-row"><span class="dry-num">v.</span><span>ジーンズ・厚手</span><span><span class="dry-h">4.3</span><small>h</small></span><span class="dry-t">18:00</span></div>
+        <div class="dry-row"><span class="dry-num">vi.</span><span>ニット・セーター</span><span><span class="dry-h">5.2</span><small>h</small></span><span class="dry-t">19:00</span></div>
+      </div>
+      <p class="dry-note">※ 素材・厚み・干し方によって異なります。</p>
+    </section>
+  </div>
+
+  <div class="sheet">
+    <section class="card">
+      <p class="eyebrow">Atmosphere</p>
+      <h2 class="card__title">現在の気象</h2>
+      <div class="metrics">
+        <div class="mt"><div class="mt-l">Temp / 気温</div><div class="mt-v">22°<span class="mt-s">体感 21°</span></div></div>
+        <div class="mt"><div class="mt-l">Humid / 湿度</div><div class="mt-v">55<span class="mt-s">%</span></div></div>
+        <div class="mt"><div class="mt-l">Wind / 風</div><div class="mt-v">5<span class="mt-s">m/s SW</span></div></div>
+        <div class="mt"><div class="mt-l">PoP / 降水</div><div class="mt-v">10<span class="mt-s">%</span></div></div>
+        <div class="mt"><div class="mt-l">UV</div><div class="mt-v">5</div></div>
+        <div class="mt"><div class="mt-l">Cloud / 雲量</div><div class="mt-v">30<span class="mt-s">%</span></div></div>
+        <div class="mt"><div class="mt-l">Sun / 日照</div><div class="mt-v">55<span class="mt-s">分/h</span></div></div>
+        <div class="mt"><div class="mt-l">Pollen / 花粉</div><div class="mt-v">やや低</div></div>
+        <p class="mt-note">※ 花粉は気象データと季節傾向から算出した推定値です。</p>
+      </div>
+      <div class="sub-title"><span>Next 3 Hours</span></div>
+      <div class="timeline">
+        <div class="tc"><div class="tc-t">13:00</div><div class="tc-w">晴</div><div class="tc-tm">22°</div><div class="tc-p">10%</div><div class="tc-h">湿55</div></div>
+        <div class="tc"><div class="tc-t">14:00</div><div class="tc-w">晴</div><div class="tc-tm">23°</div><div class="tc-p">15%</div><div class="tc-h">湿55</div></div>
+        <div class="tc"><div class="tc-t">15:00</div><div class="tc-w">薄曇</div><div class="tc-tm">23°</div><div class="tc-p">20%</div><div class="tc-h">湿60</div></div>
+        <div class="tc"><div class="tc-t">16:00</div><div class="tc-w">薄曇</div><div class="tc-tm">22°</div><div class="tc-p">20%</div><div class="tc-h">湿60</div></div>
+      </div>
+    </section>
+  </div>
+
+</div>
+</body>
+</html>

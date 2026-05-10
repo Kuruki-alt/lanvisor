@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>06 Mokuhanga（和紙）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --washi-1:#e8dcc4;--washi-2:#d8cab0;--paper:#f1e7d2;--paper-2:#ebe0c8;
+    --sumi:#1a1612;--mute:#7a6c50;
+    --indigo:#26496f;--shu:#9c2a26;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:30px 0 60px;
+    font-family:"Shippori Mincho","Klee One",serif;
+    color:var(--sumi);min-height:100vh;
+    background:
+      radial-gradient(ellipse 100px 60px at 18% 25%, rgba(122,108,80,.18), transparent 70%),
+      radial-gradient(ellipse 80px 50px at 80% 60%, rgba(122,108,80,.15), transparent 70%),
+      radial-gradient(circle 1.5px at 30% 50%, rgba(0,0,0,.08) 1px, transparent 2px),
+      radial-gradient(circle 1px at 70% 30%, rgba(0,0,0,.06) 1px, transparent 2px),
+      linear-gradient(135deg, var(--washi-1), var(--washi-2));
+    background-size:auto, auto, 22px 22px, 18px 18px, 100% 100%;
+  }
+  .container{max-width:420px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:28px}
+
+  .hd{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:10px;border-bottom:1px solid var(--sumi);color:var(--sumi)}
+  .hd__loc{font-size:22px;font-weight:700;letter-spacing:.08em}
+  .hd__sub{font-size:10px;letter-spacing:.3em;color:var(--mute);margin-top:2px;font-weight:500}
+  .hd__time{text-align:right;font-size:14px;font-weight:600;letter-spacing:.05em}
+  .hd__time small{display:block;font-size:10px;letter-spacing:.25em;color:var(--mute);margin-bottom:2px;font-weight:500}
+
+  /* 和紙＋紙縒り */
+  .sheet{position:relative;padding-top:18px}
+  .sheet::before{ /* 紙縒り（こより） */
+    content:"";position:absolute;top:-2px;left:50%;transform:translateX(-50%) rotate(-12deg);
+    width:48px;height:6px;border-radius:50%;
+    background:linear-gradient(90deg, transparent 0%, var(--washi-2) 10%, var(--paper) 50%, var(--washi-2) 90%, transparent 100%);
+    box-shadow:0 2px 4px rgba(0,0,0,.2);
+    z-index:3;
+  }
+  .card{
+    background:linear-gradient(180deg, var(--paper), var(--paper-2));
+    padding:24px 22px;
+    box-shadow:0 6px 14px rgba(58,40,24,.2), 0 1px 3px rgba(0,0,0,.15);
+    position:relative;
+  }
+  .sheet:nth-of-type(1) .card{transform:rotate(-.4deg)}
+  .sheet:nth-of-type(3) .card{transform:rotate(.5deg)}
+
+  .eyebrow{font-size:11px;letter-spacing:.4em;color:var(--shu);margin:0 0 10px;font-weight:600;writing-mode:horizontal-tb}
+  .card__title{margin:0 0 14px;font-size:18px;font-weight:700;letter-spacing:.08em;border-bottom:2px solid var(--sumi);padding-bottom:6px;display:inline-block}
+
+  /* Verdict — 朱印 */
+  .v-row-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .v-rank{font-size:30px;font-weight:800;line-height:1.2;margin:0;letter-spacing:.05em;flex:1}
+  .v-rank em{color:var(--shu);font-style:normal}
+  .v-stamp{
+    flex-shrink:0;width:64px;height:64px;
+    border:3px solid var(--shu);
+    color:var(--shu);
+    display:flex;align-items:center;justify-content:center;
+    font-size:32px;font-weight:800;letter-spacing:0;
+    transform:rotate(-4deg);
+    background:rgba(156,42,38,.05);
+    box-shadow:inset 0 0 0 6px rgba(156,42,38,.05);
+    position:relative;
+  }
+  .v-stamp::before{
+    content:"";position:absolute;inset:-1px;border:1px solid var(--shu);
+    transform:rotate(2deg);opacity:.4;
+  }
+  .v-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:14px;border-top:1px solid var(--sumi);padding-top:12px}
+  .v-score-label{font-size:10px;letter-spacing:.4em;color:var(--mute);font-weight:600}
+  .v-score-num{font-size:60px;font-weight:800;line-height:.9;color:var(--sumi);letter-spacing:.02em}
+  .v-of{font-size:13px;color:var(--mute);margin-left:4px}
+  .v-weather{text-align:right;font-size:18px;font-weight:700;letter-spacing:.1em}
+  .v-weather small{display:block;font-size:10px;letter-spacing:.3em;color:var(--mute);margin-bottom:2px;font-weight:500}
+
+  .v-advice{margin-top:14px;padding-top:12px;border-top:1px dashed var(--mute);display:flex;flex-direction:column;gap:10px}
+  .v-advice-item{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:baseline;font-size:13px;line-height:1.8}
+  .v-advice-item .mk{color:var(--shu);font-size:16px;font-weight:700}
+
+  /* Dry */
+  .dry-row{
+    display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:baseline;
+    padding:10px 0;border-bottom:1px dotted var(--mute);font-size:13px;
+  }
+  .dry-row:last-of-type{border-bottom:none}
+  .dry-num{font-size:13px;color:var(--shu);width:24px;font-weight:700}
+  .dry-h{font-size:22px;font-weight:800;letter-spacing:.02em;color:var(--indigo)}
+  .dry-h small{font-size:11px;color:var(--mute);font-weight:500;margin-left:2px;letter-spacing:.05em}
+  .dry-t{font-size:12px;color:var(--mute);font-weight:600;letter-spacing:.05em}
+  .dry-note{margin-top:10px;font-size:10px;color:var(--mute);line-height:1.7}
+
+  /* Weather — 縦罫風 */
+  .metrics{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--sumi);border-left:1px solid var(--sumi)}
+  .mt{padding:10px 12px;border-right:1px solid var(--sumi);border-bottom:1px solid var(--sumi)}
+  .mt-l{font-size:11px;letter-spacing:.3em;color:var(--shu);font-weight:700}
+  .mt-v{margin-top:4px;font-size:22px;font-weight:800;line-height:1;color:var(--indigo)}
+  .mt-s{font-size:11px;color:var(--mute);margin-left:4px;font-weight:500;letter-spacing:.05em}
+  .mt-note{grid-column:1/-1;font-size:10px;color:var(--mute);padding:6px 12px;border-right:none;line-height:1.6}
+
+  .sub-title{margin:18px 0 10px;display:flex;align-items:center;gap:12px}
+  .sub-title::before, .sub-title::after{content:"";flex:1;height:1px;background:var(--sumi)}
+  .sub-title span{font-size:11px;letter-spacing:.45em;color:var(--shu);font-weight:700}
+
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--sumi);border-left:1px solid var(--sumi)}
+  .tc{padding:10px 6px;border-right:1px solid var(--sumi);border-bottom:1px solid var(--sumi);text-align:center;display:flex;flex-direction:column;gap:4px}
+  .tc-t{font-size:10px;letter-spacing:.2em;color:var(--mute);font-weight:600}
+  .tc-w{font-size:18px;font-weight:700;letter-spacing:.08em}
+  .tc-tm{font-size:22px;font-weight:800;line-height:1;color:var(--indigo)}
+  .tc-p{font-size:11px;color:var(--shu);font-weight:700;letter-spacing:.05em}
+  .tc-h{font-size:10px;color:var(--mute);font-weight:600}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hd">
+    <div>
+      <div class="hd__loc">東京都 新宿区</div>
+      <div class="hd__sub">乾衣帳 第拾参号</div>
+    </div>
+    <div class="hd__time"><small>最終更新</small>十三時 四十五分</div>
+  </header>
+
+  <div class="sheet">
+    <section class="card">
+      <p class="eyebrow">本日の判定</p>
+      <div class="v-row-top">
+        <h1 class="v-rank">外干し<br><em>に適す</em></h1>
+        <div class="v-stamp">適</div>
+      </div>
+      <div class="v-row">
+        <div>
+          <div class="v-score-label">点 数</div>
+          <span class="v-score-num">85</span><span class="v-of">／ 100</span>
+        </div>
+        <div class="v-weather"><small>天 候</small>晴</div>
+      </div>
+      <div class="v-advice">
+        <div class="v-advice-item"><span class="mk">一</span><span>適度な風があり、乾燥が促進されます。</span></div>
+        <div class="v-advice-item"><span class="mk">二</span><span>日差しが強く、外干しに最適な条件です。</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sheet">
+    <section class="card">
+      <p class="eyebrow">乾燥所要時間</p>
+      <h2 class="card__title">乾燥時間の目安</h2>
+      <div>
+        <div class="dry-row"><span class="dry-num">一</span><span>Tシャツ・薄手</span><span><span class="dry-h">1.7</span><small>時間</small></span><span class="dry-t">15:25</span></div>
+        <div class="dry-row"><span class="dry-num">二</span><span>綿シャツ</span><span><span class="dry-h">2.2</span><small>時間</small></span><span class="dry-t">15:55</span></div>
+        <div class="dry-row"><span class="dry-num">三</span><span>タオル</span><span><span class="dry-h">2.6</span><small>時間</small></span><span class="dry-t">16:20</span></div>
+        <div class="dry-row"><span class="dry-num">四</span><span>シーツ</span><span><span class="dry-h">3.4</span><small>時間</small></span><span class="dry-t">17:10</span></div>
+        <div class="dry-row"><span class="dry-num">五</span><span>ジーンズ・厚手</span><span><span class="dry-h">4.3</span><small>時間</small></span><span class="dry-t">18:00</span></div>
+        <div class="dry-row"><span class="dry-num">六</span><span>ニット・セーター</span><span><span class="dry-h">5.2</span><small>時間</small></span><span class="dry-t">19:00</span></div>
+      </div>
+      <p class="dry-note">※ 素材・厚み・干し方によって異なります。あくまで目安としてご参照ください。</p>
+    </section>
+  </div>
+
+  <div class="sheet">
+    <section class="card">
+      <p class="eyebrow">気象現況</p>
+      <h2 class="card__title">現在の気象</h2>
+      <div class="metrics">
+        <div class="mt"><div class="mt-l">気 温</div><div class="mt-v">22°<span class="mt-s">体感 21°</span></div></div>
+        <div class="mt"><div class="mt-l">湿 度</div><div class="mt-v">55<span class="mt-s">%</span></div></div>
+        <div class="mt"><div class="mt-l">風</div><div class="mt-v">5<span class="mt-s">m/s 南西</span></div></div>
+        <div class="mt"><div class="mt-l">降水確率</div><div class="mt-v">10<span class="mt-s">%</span></div></div>
+        <div class="mt"><div class="mt-l">紫外線</div><div class="mt-v">5</div></div>
+        <div class="mt"><div class="mt-l">雲 量</div><div class="mt-v">30<span class="mt-s">%</span></div></div>
+        <div class="mt"><div class="mt-l">日 照</div><div class="mt-v">55<span class="mt-s">分/h</span></div></div>
+        <div class="mt"><div class="mt-l">花 粉</div><div class="mt-v">やや低</div></div>
+        <p class="mt-note">※ 花粉は気象データと季節傾向から算出した推定値です。</p>
+      </div>
+      <div class="sub-title"><span>向こう三時間</span></div>
+      <div class="timeline">
+        <div class="tc"><div class="tc-t">13:00</div><div class="tc-w">晴</div><div class="tc-tm">22°</div><div class="tc-p">10%</div><div class="tc-h">湿55</div></div>
+        <div class="tc"><div class="tc-t">14:00</div><div class="tc-w">晴</div><div class="tc-tm">23°</div><div class="tc-p">15%</div><div class="tc-h">湿55</div></div>
+        <div class="tc"><div class="tc-t">15:00</div><div class="tc-w">薄曇</div><div class="tc-tm">23°</div><div class="tc-p">20%</div><div class="tc-h">湿60</div></div>
+        <div class="tc"><div class="tc-t">16:00</div><div class="tc-w">薄曇</div><div class="tc-tm">22°</div><div class="tc-p">20%</div><div class="tc-h">湿60</div></div>
+      </div>
+    </section>
+  </div>
+
+</div>
+</body>
+</html>
