@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>06 Risograph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f5e6d3;--ink:#1a1a1a;
+    --pink:#ff5470;--teal:#00bcd4;--yellow:#ffd166;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:24px 0 60px;
+    font-family:"Shippori Mincho","Noto Serif JP",serif;
+    color:var(--ink);min-height:100vh;
+    background:var(--paper);
+    position:relative;
+  }
+  /* リソ印刷風ノイズ＆ベタ面 */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+    background-image:
+      radial-gradient(rgba(0,0,0,.18) 1px, transparent 1.2px),
+      radial-gradient(rgba(0,0,0,.10) 1px, transparent 1px);
+    background-size:3px 3px, 5px 5px;
+    background-position:0 0, 1px 1px;
+    mix-blend-mode:multiply;opacity:.5;
+  }
+  .container{max-width:420px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:18px;position:relative;z-index:2}
+
+  .hd{display:flex;justify-content:space-between;align-items:flex-end;padding:6px 4px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+  .hd__loc{font-size:18px;font-weight:900;letter-spacing:.04em}
+  .hd__time{font-size:11px;letter-spacing:.1em;font-weight:700}
+  .hd__btn{width:38px;height:38px;border:2px solid var(--ink);background:transparent;border-radius:0;font-size:16px;cursor:pointer;font-weight:bold;color:var(--ink)}
+
+  /* リソのインクズレ表現 */
+  .ink-pink{color:var(--pink);text-shadow:1.5px 1px 0 var(--teal)}
+  .ink-teal{color:var(--teal);text-shadow:-1px 1px 0 var(--pink)}
+
+  .card{background:transparent;padding:0;position:relative}
+  .card-inner{
+    background:#fffdf7;border:2px solid var(--ink);padding:18px;
+    box-shadow:5px 5px 0 var(--pink);
+    position:relative;
+  }
+  .card-inner::before{
+    content:"";position:absolute;inset:6px 6px 6px 6px;
+    background:repeating-linear-gradient(45deg, transparent 0 4px, rgba(255,84,112,.08) 4px 5px);
+    pointer-events:none;
+  }
+  .card__title{
+    margin:0 0 12px;font-size:13px;letter-spacing:.2em;
+    font-weight:700;text-transform:uppercase;
+    border-bottom:1px solid var(--ink);padding-bottom:4px;
+  }
+
+  .verdict .card-inner{box-shadow:5px 5px 0 var(--teal)}
+  .v-rank{font-size:30px;font-weight:900;display:flex;align-items:center;gap:10px;letter-spacing:.04em}
+  .v-rank-icon{font-size:32px}
+  .v-score{margin-top:8px;font-size:13px}
+  .v-score-num{
+    font-size:72px;font-weight:900;line-height:.9;
+    color:var(--pink);text-shadow:3px 2px 0 var(--teal);
+    margin-right:8px;font-family:"Noto Serif JP";
+  }
+  .v-weather{margin-top:14px;font-size:20px;font-weight:700;letter-spacing:.05em}
+  .v-advice{margin-top:14px;padding-top:14px;border-top:2px dashed var(--ink);display:flex;flex-direction:column;gap:10px}
+  .v-advice-item{display:flex;gap:10px;font-size:13px;line-height:1.65;font-weight:500}
+
+  .dry-row{
+    display:grid;grid-template-columns:1.4fr .7fr 1fr;align-items:baseline;gap:8px;
+    padding:9px 0;border-bottom:1px dotted var(--ink);font-size:13px;
+  }
+  .dry-row:last-of-type{border-bottom:none}
+  .dry-h{text-align:right;font-size:22px;font-weight:900;color:var(--pink);letter-spacing:.02em}
+  .dry-t{text-align:right;font-size:12px;color:var(--teal);font-weight:700}
+  .dry-note{margin-top:8px;font-size:11px;color:#444}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mt{border:1.5px solid var(--ink);padding:9px 11px;background:transparent}
+  .mt-l{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+  .mt-v{margin-top:2px;font-size:20px;font-weight:900}
+  .mt-v.pink{color:var(--pink)}
+  .mt-v.teal{color:var(--teal)}
+  .mt-s{font-size:11px;margin-left:4px;font-weight:500;color:#444}
+  .mt-note{grid-column:1/-1;font-size:11px;padding-top:4px}
+  .sub-title{
+    margin:14px 0 10px;padding:6px 0;
+    border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+    font-size:13px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;
+  }
+  .timeline{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+  .tc{flex:0 0 84px;border:1.5px solid var(--ink);padding:9px 4px;text-align:center;display:flex;flex-direction:column;gap:3px;background:#fffdf7}
+  .tc-t{font-size:11px;font-weight:700;letter-spacing:.1em}
+  .tc-i{font-size:24px}
+  .tc-tm{font-size:18px;font-weight:900;color:var(--pink)}
+  .tc-p{font-size:11px;font-weight:700;color:var(--teal)}
+  .tc-h{font-size:10px;color:#444}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hd">
+    <div>
+      <div class="hd__loc">📍 東京都 <span class="ink-pink">新宿区</span></div>
+      <div class="hd__time">UPDATED 13:45</div>
+    </div>
+    <button class="hd__btn" aria-label="更新">⟳</button>
+  </header>
+
+  <section class="card verdict">
+    <div class="card-inner">
+      <div class="v-rank"><span class="v-rank-icon">✅</span><span class="ink-pink">外干しOK</span></div>
+      <div class="v-score"><span class="v-score-num">85</span><span class="ink-teal">/ 100</span></div>
+      <div class="v-weather">☀️ 晴れ — Clear</div>
+      <div class="v-advice">
+        <div class="v-advice-item"><span>💨</span><span>適度な風があり、乾燥が促進されます。</span></div>
+        <div class="v-advice-item"><span>☀️</span><span>日差しが強く、外干しに最適な条件です。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-inner">
+      <h2 class="card__title">乾燥時間 — Dry Time</h2>
+      <div>
+        <div class="dry-row"><span>Tシャツ・薄手</span><span class="dry-h">1.7h</span><span class="dry-t">15:25</span></div>
+        <div class="dry-row"><span>綿シャツ</span><span class="dry-h">2.2h</span><span class="dry-t">15:55</span></div>
+        <div class="dry-row"><span>タオル</span><span class="dry-h">2.6h</span><span class="dry-t">16:20</span></div>
+        <div class="dry-row"><span>シーツ</span><span class="dry-h">3.4h</span><span class="dry-t">17:10</span></div>
+        <div class="dry-row"><span>ジーンズ・厚手</span><span class="dry-h">4.3h</span><span class="dry-t">18:00</span></div>
+        <div class="dry-row"><span>ニット・セーター</span><span class="dry-h">5.2h</span><span class="dry-t">19:00</span></div>
+      </div>
+      <p class="dry-note">※ 素材・厚み・干し方によって異なります。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-inner">
+      <h2 class="card__title">現在の気象 — Weather</h2>
+      <div class="metrics">
+        <div class="mt"><div class="mt-l">気温</div><div class="mt-v pink">22℃<span class="mt-s">体感21℃</span></div></div>
+        <div class="mt"><div class="mt-l">湿度</div><div class="mt-v teal">55%</div></div>
+        <div class="mt"><div class="mt-l">風</div><div class="mt-v pink">5m/s<span class="mt-s">南西</span></div></div>
+        <div class="mt"><div class="mt-l">降水確率</div><div class="mt-v teal">10%</div></div>
+        <div class="mt"><div class="mt-l">UV</div><div class="mt-v pink">5</div></div>
+        <div class="mt"><div class="mt-l">雲量</div><div class="mt-v teal">30%</div></div>
+        <div class="mt"><div class="mt-l">日照</div><div class="mt-v pink">55分</div></div>
+        <div class="mt"><div class="mt-l">花粉</div><div class="mt-v teal">やや低</div></div>
+        <p class="mt-note">※ 花粉は推定値です。</p>
+      </div>
+      <h3 class="sub-title">これから3時間 — Next 3 Hours</h3>
+      <div class="timeline">
+        <div class="tc"><div class="tc-t">13:00</div><div class="tc-i">☀️</div><div class="tc-tm">22℃</div><div class="tc-p">10%</div><div class="tc-h">湿55</div></div>
+        <div class="tc"><div class="tc-t">14:00</div><div class="tc-i">☀️</div><div class="tc-tm">23℃</div><div class="tc-p">15%</div><div class="tc-h">湿55</div></div>
+        <div class="tc"><div class="tc-t">15:00</div><div class="tc-i">🌤</div><div class="tc-tm">23℃</div><div class="tc-p">20%</div><div class="tc-h">湿60</div></div>
+        <div class="tc"><div class="tc-t">16:00</div><div class="tc-i">🌤</div><div class="tc-tm">22℃</div><div class="tc-p">20%</div><div class="tc-h">湿60</div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

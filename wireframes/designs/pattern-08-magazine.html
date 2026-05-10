@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>08 Magazine Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Shippori+Mincho:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#faf7f2;--ink:#0f0f10;--red:#a01919;--rule:#1f1f22;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:24px 0 60px;
+    font-family:"Shippori Mincho","Playfair Display",serif;
+    color:var(--ink);min-height:100vh;background:var(--paper);
+  }
+  .container{max-width:420px;margin:0 auto;padding:0 18px;display:flex;flex-direction:column;gap:0}
+
+  .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px double var(--rule);padding-bottom:10px;margin-bottom:18px}
+  .hd__brand{font-family:"Playfair Display",serif;font-style:italic;font-weight:900;font-size:26px;letter-spacing:.02em}
+  .hd__sub{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#5a5a5e;margin-top:2px}
+  .hd__time{font-family:"Inter",sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#5a5a5e;text-align:right}
+  .hd__time strong{display:block;font-size:13px;color:var(--ink);font-weight:600;margin-top:2px}
+
+  .section{padding:18px 0;border-bottom:1px solid var(--rule)}
+  .section:last-of-type{border-bottom:none}
+  .eyebrow{font-family:"Inter",sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin:0 0 6px;font-weight:600}
+
+  /* Verdict: 雑誌の特集記事ファーストビュー風 */
+  .v-rank{
+    font-family:"Playfair Display",serif;font-style:italic;font-weight:900;
+    font-size:42px;line-height:1.05;letter-spacing:-.01em;margin:0 0 12px;
+  }
+  .v-rank em{color:var(--red);font-style:italic}
+  .v-row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;border-top:1px solid var(--rule);padding-top:10px}
+  .v-score{flex:1}
+  .v-score-label{font-family:"Inter",sans-serif;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#5a5a5e}
+  .v-score-num{font-family:"Playfair Display",serif;font-weight:900;font-size:78px;line-height:.9;letter-spacing:-.02em}
+  .v-score-of{font-size:14px;color:#5a5a5e;font-family:"Inter",sans-serif;margin-left:6px}
+  .v-weather{font-family:"Inter",sans-serif;font-size:13px;font-weight:600;letter-spacing:.05em;text-align:right;text-transform:uppercase;line-height:1.4}
+  .v-weather span{display:block;font-size:24px;font-family:"Shippori Mincho";font-weight:500;text-transform:none;letter-spacing:0}
+
+  .v-advice{margin-top:14px;padding-top:14px;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:10px}
+  .v-advice-item{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;font-size:13px;line-height:1.7}
+  .v-advice-item .num{font-family:"Playfair Display";font-style:italic;font-weight:700;font-size:18px;color:var(--red);min-width:24px}
+
+  /* Dry */
+  .dry-row{
+    display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:baseline;
+    padding:10px 0;border-bottom:1px solid #d4d4d8;
+  }
+  .dry-row:last-of-type{border-bottom:none}
+  .dry-num{font-family:"Playfair Display";font-style:italic;font-weight:700;font-size:14px;color:var(--red);width:28px}
+  .dry-name{font-size:14px}
+  .dry-h{font-family:"Playfair Display";font-weight:900;font-size:24px;letter-spacing:-.01em}
+  .dry-h-unit{font-size:11px;color:#5a5a5e;font-family:"Inter",sans-serif;letter-spacing:.1em}
+  .dry-t{font-family:"Inter",sans-serif;font-size:11px;letter-spacing:.1em;color:#5a5a5e}
+  .dry-note{margin-top:10px;font-size:10px;color:#5a5a5e;font-family:"Inter",sans-serif;letter-spacing:.05em;line-height:1.6}
+
+  /* Weather */
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+  .mt{padding:10px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .mt-l{font-family:"Inter",sans-serif;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#5a5a5e}
+  .mt-v{margin-top:4px;font-family:"Playfair Display";font-weight:900;font-size:24px;line-height:1;letter-spacing:-.01em}
+  .mt-s{font-size:11px;font-family:"Inter",sans-serif;color:#5a5a5e;margin-left:4px;font-weight:400;letter-spacing:.05em}
+  .mt-note{grid-column:1/-1;font-size:10px;color:#5a5a5e;padding:6px 12px;font-family:"Inter",sans-serif}
+  .sub-title{margin:18px 0 10px}
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+  .tc{padding:10px 8px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);text-align:center;display:flex;flex-direction:column;gap:3px}
+  .tc-t{font-family:"Inter",sans-serif;font-size:9px;letter-spacing:.2em;color:#5a5a5e}
+  .tc-i{font-size:22px;margin:2px 0}
+  .tc-tm{font-family:"Playfair Display";font-weight:900;font-size:18px;line-height:1}
+  .tc-p{font-family:"Inter",sans-serif;font-size:10px;color:var(--red);font-weight:600;letter-spacing:.1em}
+  .tc-h{font-family:"Inter",sans-serif;font-size:9px;color:#5a5a5e;letter-spacing:.05em}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hd">
+    <div>
+      <div class="hd__brand">Lanvisor</div>
+      <div class="hd__sub">Tokyo / Shinjuku — Issue №13</div>
+    </div>
+    <div class="hd__time">最終更新<strong>13:45 JST</strong></div>
+  </header>
+
+  <section class="section">
+    <p class="eyebrow">Today's Verdict — 本日の判定</p>
+    <h1 class="v-rank">外干し、<em>OK。</em></h1>
+    <div class="v-row">
+      <div class="v-score">
+        <div class="v-score-label">Score</div>
+        <span class="v-score-num">85</span><span class="v-score-of">/ 100</span>
+      </div>
+      <div class="v-weather">Sunny / Clear<span>☀️ 晴れ</span></div>
+    </div>
+    <div class="v-advice">
+      <div class="v-advice-item"><span class="num">01</span><span>適度な風があり、乾燥が促進されます。</span></div>
+      <div class="v-advice-item"><span class="num">02</span><span>日差しが強く、外干しに最適な条件です。</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow">Dry Time — 乾燥時間の目安</p>
+    <div>
+      <div class="dry-row"><span class="dry-num">i</span><span class="dry-name">Tシャツ・薄手</span><span><span class="dry-h">1.7</span><span class="dry-h-unit"> H</span></span><span class="dry-t">15:25</span></div>
+      <div class="dry-row"><span class="dry-num">ii</span><span class="dry-name">綿シャツ</span><span><span class="dry-h">2.2</span><span class="dry-h-unit"> H</span></span><span class="dry-t">15:55</span></div>
+      <div class="dry-row"><span class="dry-num">iii</span><span class="dry-name">タオル</span><span><span class="dry-h">2.6</span><span class="dry-h-unit"> H</span></span><span class="dry-t">16:20</span></div>
+      <div class="dry-row"><span class="dry-num">iv</span><span class="dry-name">シーツ</span><span><span class="dry-h">3.4</span><span class="dry-h-unit"> H</span></span><span class="dry-t">17:10</span></div>
+      <div class="dry-row"><span class="dry-num">v</span><span class="dry-name">ジーンズ・厚手</span><span><span class="dry-h">4.3</span><span class="dry-h-unit"> H</span></span><span class="dry-t">18:00</span></div>
+      <div class="dry-row"><span class="dry-num">vi</span><span class="dry-name">ニット・セーター</span><span><span class="dry-h">5.2</span><span class="dry-h-unit"> H</span></span><span class="dry-t">19:00</span></div>
+    </div>
+    <p class="dry-note">※ 素材・厚み・干し方によって異なります。あくまで目安としてご参照ください。</p>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow">Atmosphere — 現在の気象</p>
+    <div class="metrics">
+      <div class="mt"><div class="mt-l">Temp / 気温</div><div class="mt-v">22°<span class="mt-s">体感 21°</span></div></div>
+      <div class="mt"><div class="mt-l">Humid / 湿度</div><div class="mt-v">55<span class="mt-s">%</span></div></div>
+      <div class="mt"><div class="mt-l">Wind / 風</div><div class="mt-v">5<span class="mt-s">m/s SW</span></div></div>
+      <div class="mt"><div class="mt-l">PoP / 降水</div><div class="mt-v">10<span class="mt-s">%</span></div></div>
+      <div class="mt"><div class="mt-l">UV</div><div class="mt-v">5</div></div>
+      <div class="mt"><div class="mt-l">Cloud / 雲量</div><div class="mt-v">30<span class="mt-s">%</span></div></div>
+      <div class="mt"><div class="mt-l">Sun / 日照</div><div class="mt-v">55<span class="mt-s">分/h</span></div></div>
+      <div class="mt"><div class="mt-l">Pollen / 花粉</div><div class="mt-v">やや低</div></div>
+      <p class="mt-note">※ 花粉は気象データと季節傾向から算出した推定値です。</p>
+    </div>
+    <p class="eyebrow sub-title">Next 3 Hours — これから3時間</p>
+    <div class="timeline">
+      <div class="tc"><div class="tc-t">13:00</div><div class="tc-i">☀️</div><div class="tc-tm">22°</div><div class="tc-p">10%</div><div class="tc-h">湿55</div></div>
+      <div class="tc"><div class="tc-t">14:00</div><div class="tc-i">☀️</div><div class="tc-tm">23°</div><div class="tc-p">15%</div><div class="tc-h">湿55</div></div>
+      <div class="tc"><div class="tc-t">15:00</div><div class="tc-i">🌤</div><div class="tc-tm">23°</div><div class="tc-p">20%</div><div class="tc-h">湿60</div></div>
+      <div class="tc"><div class="tc-t">16:00</div><div class="tc-i">🌤</div><div class="tc-tm">22°</div><div class="tc-p">20%</div><div class="tc-h">湿60</div></div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

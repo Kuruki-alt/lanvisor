@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lanvisor — 外干し判定</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-rank="ok" data-state="loading">
+
+  <!-- ローディング画面 -->
+  <div class="state state--loading" id="state-loading">
+    <div class="state__inner">
+      <div class="state__spinner" aria-hidden="true"></div>
+      <p class="state__text" id="loading-text">位置情報を取得中...</p>
+    </div>
+  </div>
+
+  <!-- エラー画面 -->
+  <div class="state state--error" id="state-error">
+    <div class="state__inner">
+      <h2 class="state__title">取得に失敗しました</h2>
+      <p class="state__text" id="error-text">気象データを取得できませんでした。</p>
+      <button class="state__retry" id="error-retry" type="button">再試行</button>
+    </div>
+  </div>
+
+  <!-- 通常画面 -->
+  <div class="container" id="app">
+
+    <header class="hd">
+      <img class="hd__icon" src="icon.png" alt="Lanvisor">
+      <div class="hd__brand">
+        <div class="hd__loc" id="location">— —</div>
+        <div class="hd__sub">乾衣帳 第拾参号</div>
+      </div>
+      <div class="hd__time">
+        <small>最終更新</small>
+        <span id="updated-time">--:--</span>
+      </div>
+      <button class="hd__refresh" id="refresh" type="button" aria-label="更新">⟳</button>
+    </header>
+
+    <!-- 判定 -->
+    <div class="sheet">
+      <section class="card">
+        <div class="v-row-top">
+          <div>
+            <p class="eyebrow">本日の判定</p>
+            <h1 class="v-rank">外干し<em id="rank-text">— —</em></h1>
+          </div>
+          <div class="v-stamp" id="rank-stamp">—</div>
+        </div>
+        <div class="v-row">
+          <div>
+            <div class="v-score-label">点 数</div>
+            <span class="v-score-num" id="score">--</span><span class="v-of">／ 100</span>
+          </div>
+          <div class="v-weather"><small>天 候</small><span id="weather-text">— —</span></div>
+        </div>
+        <div class="v-advice" id="advice"></div>
+
+        <details class="breakdown">
+          <summary>
+            <span>点数の内訳を見る</span>
+            <span class="breakdown__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="breakdown__body" id="breakdown-body"></div>
+        </details>
+      </section>
+    </div>
+
+    <!-- 乾燥時間 -->
+    <div class="sheet">
+      <section class="card">
+        <p class="eyebrow" id="dry-eyebrow">乾燥所要時間</p>
+        <h2 class="card__title">乾燥時間の目安</h2>
+        <div id="dry-list"></div>
+        <p class="dry-note" id="dry-note">※ 素材・厚み・干し方によって異なります。あくまで目安としてご参照ください。</p>
+      </section>
+    </div>
+
+    <!-- 気象 -->
+    <div class="sheet">
+      <section class="card">
+        <p class="eyebrow">気象現況</p>
+        <h2 class="card__title">現在の気象</h2>
+        <div class="metrics" id="metrics"></div>
+        <div class="sub-title"><span>向こう三時間</span></div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

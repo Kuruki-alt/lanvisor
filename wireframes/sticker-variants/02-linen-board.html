@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>02 Linen Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --board:#cdbfa3;--paper:#fbf8f1;--ink:#26211b;--mute:#7c6f5b;--brass:#9c7a3c;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:30px 0 60px;
+    font-family:"Inter","Shippori Mincho",sans-serif;
+    color:var(--ink);min-height:100vh;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 2px, rgba(124,111,91,.06) 2px 3px),
+      repeating-linear-gradient(90deg, transparent 0 2px, rgba(124,111,91,.05) 2px 3px),
+      linear-gradient(135deg, var(--board), #b8a98a);
+  }
+  .container{max-width:420px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:30px}
+
+  .hd{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:10px;border-bottom:1px solid var(--mute);color:var(--ink)}
+  .hd__loc{font-family:"Cormorant Garamond";font-weight:600;font-size:22px;letter-spacing:.02em}
+  .hd__sub{font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:var(--mute);margin-top:2px;font-weight:500}
+  .hd__time{text-align:right;font-size:13px;font-weight:500}
+  .hd__time small{display:block;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--mute);font-weight:500;margin-bottom:2px}
+
+  /* 紙＋真鍮鋲 */
+  .sheet{position:relative;padding-top:14px}
+  .sheet::before, .sheet::after{ /* 鋲（左右2点） */
+    content:"";position:absolute;top:0;width:14px;height:14px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #d4ad55, var(--brass) 65%, #5e4a1d);
+    box-shadow:0 2px 4px rgba(0,0,0,.4), inset -1.5px -1.5px 2.5px rgba(0,0,0,.4);
+    z-index:3;
+  }
+  .sheet::before{left:32px}
+  .sheet::after{right:32px}
+  .card{
+    background:var(--paper);
+    padding:22px 20px;
+    box-shadow:0 6px 14px rgba(0,0,0,.18), 0 1px 3px rgba(0,0,0,.1);
+    position:relative;
+  }
+  .sheet:nth-of-type(1) .card{transform:rotate(-.4deg)}
+  .sheet:nth-of-type(3) .card{transform:rotate(.3deg)}
+
+  .eyebrow{font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--brass);margin:0 0 8px;font-weight:600}
+  .card__title{margin:0 0 14px;font-family:"Cormorant Garamond";font-weight:600;font-size:22px;letter-spacing:.01em}
+
+  /* Verdict */
+  .v-rank{font-family:"Cormorant Garamond";font-weight:600;font-size:34px;line-height:1.05;letter-spacing:-.01em;margin:0 0 6px}
+  .v-rank em{font-style:italic;font-weight:500}
+  .v-label{
+    display:inline-block;margin-top:6px;padding:4px 14px;
+    border:1.5px solid var(--ink);font-size:10px;letter-spacing:.35em;text-transform:uppercase;font-weight:600;
+    background:linear-gradient(180deg, rgba(255,255,255,.5), transparent);
+    text-shadow:0 1px 0 rgba(255,255,255,.6);
+  }
+  .v-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:16px;border-top:1px solid #d4cab3;padding-top:12px}
+  .v-score-label{font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:var(--mute);font-weight:600}
+  .v-score-num{font-family:"Cormorant Garamond";font-weight:600;font-size:62px;line-height:.9;color:var(--ink)}
+  .v-of{font-size:13px;color:var(--mute);margin-left:4px}
+  .v-weather{text-align:right;font-family:"Cormorant Garamond";font-size:18px;font-weight:600}
+  .v-weather small{display:block;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:2px;font-family:"Inter"}
+
+  .v-advice{margin-top:14px;padding-top:12px;border-top:1px solid #d4cab3;display:flex;flex-direction:column;gap:8px}
+  .v-advice-item{display:grid;grid-template-columns:20px 1fr;gap:10px;align-items:baseline;font-size:13px;line-height:1.7}
+  .v-advice-item .mk{font-family:"Cormorant Garamond";font-style:italic;color:var(--brass);font-size:14px;font-weight:600;letter-spacing:.05em}
+
+  /* Dry — リネンタグ風 */
+  .dry-row{
+    display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:baseline;
+    padding:10px 0;border-bottom:1px dotted var(--mute);font-size:13px;
+  }
+  .dry-row:last-of-type{border-bottom:none}
+  .dry-num{font-family:"Cormorant Garamond";font-style:italic;font-size:14px;color:var(--brass);width:24px;font-weight:600}
+  .dry-h{font-family:"Cormorant Garamond";font-weight:600;font-size:22px}
+  .dry-h small{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);font-weight:500;margin-left:2px;font-family:"Inter"}
+  .dry-t{font-size:11px;letter-spacing:.1em;color:var(--mute);font-weight:500;font-family:"Inter"}
+  .dry-note{margin-top:10px;font-size:10px;color:var(--mute);line-height:1.6}
+
+  /* Weather */
+  .metrics{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--mute);border-left:1px solid var(--mute)}
+  .mt{padding:10px 12px;border-right:1px solid var(--mute);border-bottom:1px solid var(--mute)}
+  .mt-l{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);font-weight:600}
+  .mt-v{margin-top:4px;font-family:"Cormorant Garamond";font-weight:600;font-size:22px;line-height:1}
+  .mt-s{font-family:"Inter";font-size:10px;color:var(--mute);margin-left:4px;font-weight:500;letter-spacing:.05em}
+  .mt-note{grid-column:1/-1;font-size:10px;color:var(--mute);padding:6px 12px;border-right:none;line-height:1.5}
+
+  .sub-title{margin:18px 0 10px;display:flex;align-items:center;gap:12px}
+  .sub-title::before, .sub-title::after{content:"";flex:1;height:1px;background:var(--mute)}
+  .sub-title span{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--mute);font-weight:600}
+
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--mute);border-left:1px solid var(--mute)}
+  .tc{padding:10px 6px;border-right:1px solid var(--mute);border-bottom:1px solid var(--mute);text-align:center;display:flex;flex-direction:column;gap:4px}
+  .tc-t{font-size:9px;letter-spacing:.2em;color:var(--mute);font-weight:600}
+  .tc-w{font-family:"Shippori Mincho";font-size:14px;font-weight:500}
+  .tc-tm{font-family:"Cormorant Garamond";font-weight:600;font-size:20px;line-height:1}
+  .tc-p{font-size:10px;letter-spacing:.05em;color:var(--brass);font-weight:600}
+  .tc-h{font-size:9px;color:var(--mute);font-weight:500}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hd">
+    <div>
+      <div class="hd__loc">Lanvisor</div>
+      <div class="hd__sub">Tokyo / Shinjuku — Linen Edition</div>
+    </div>
+    <div class="hd__time"><small>Updated</small>13:45</div>
+  </header>
+
+  <div class="sheet">
+    <section class="card">
+      <p class="eyebrow">Today's Verdict</p>
+      <h1 class="v-rank">本日は <em>外干しに適した</em> 一日です。</h1>
+      <span class="v-label">Approved</span>
+      <div class="v-row">
+        <div>
+          <div class="v-score-label">Score</div>
+          <span class="v-score-num">85</span><span class="v-of">/ 100</span>
+        </div>
+        <div class="v-weather"><small>Sky</small>Clear / 晴</div>
+      </div>
+      <div class="v-advice">
+        <div class="v-advice-item"><span class="mk">i.</span><span>適度な風があり、乾燥が促進されます。</span></div>
+        <div class="v-advice-item"><span class="mk">ii.</span><span>日差しが強く、外干しに最適な条件です。</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sheet">
+    <section class="card">
+      <p class="eyebrow">Dry Time</p>
+      <h2 class="card__title">乾燥時間の目安</h2>
+      <div>
+        <div class="dry-row"><span class="dry-num">i.</span><span>Tシャツ・薄手</span><span><span class="dry-h">1.7</span><small>h</small></span><span class="dry-t">15:25</span></div>
+        <div class="dry-row"><span class="dry-num">ii.</span><span>綿シャツ</span><span><span class="dry-h">2.2</span><small>h</small></span><span class="dry-t">15:55</span></div>
+        <div class="dry-row"><span class="dry-num">iii.</span><span>タオル</span><span><span class="dry-h">2.6</span><small>h</small></span><span class="dry-t">16:20</span></div>
+        <div class="dry-row"><span class="dry-num">iv.</span><span>シーツ</span><span><span class="dry-h">3.4</span><small>h</small></span><span class="dry-t">17:10</span></div>
+        <div class="dry-row"><span class="dry-num">v.</span><span>ジーンズ・厚手</span><span><span class="dry-h">4.3</span><small>h</small></span><span class="dry-t">18:00</span></div>
+        <div class="dry-row"><span class="dry-num">vi.</span><span>ニット・セーター</span><span><span class="dry-h">5.2</span><small>h</small></span><span class="dry-t">19:00</span></div>
+      </div>
+      <p class="dry-note">※ 素材・厚み・干し方によって異なります。あくまで目安としてご参照ください。</p>
+    </section>
+  </div>
+
+  <div class="sheet">
+    <section class="card">
+      <p class="eyebrow">Atmosphere</p>
+      <h2 class="card__title">現在の気象</h2>
+      <div class="metrics">
+        <div class="mt"><div class="mt-l">Temp 気温</div><div class="mt-v">22°<span class="mt-s">体感 21°</span></div></div>
+        <div class="mt"><div class="mt-l">Humid 湿度</div><div class="mt-v">55<span class="mt-s">%</span></div></div>
+        <div class="mt"><div class="mt-l">Wind 風</div><div class="mt-v">5<span class="mt-s">m/s SW</span></div></div>
+        <div class="mt"><div class="mt-l">PoP 降水</div><div class="mt-v">10<span class="mt-s">%</span></div></div>
+        <div class="mt"><div class="mt-l">UV</div><div class="mt-v">5</div></div>
+        <div class="mt"><div class="mt-l">Cloud 雲量</div><div class="mt-v">30<span class="mt-s">%</span></div></div>
+        <div class="mt"><div class="mt-l">Sun 日照</div><div class="mt-v">55<span class="mt-s">分/h</span></div></div>
+        <div class="mt"><div class="mt-l">Pollen 花粉</div><div class="mt-v">やや低</div></div>
+        <p class="mt-note">※ 花粉は推定値です。</p>
+      </div>
+      <div class="sub-title"><span>Next 3 Hours</span></div>
+      <div class="timeline">
+        <div class="tc"><div class="tc-t">13:00</div><div class="tc-w">晴</div><div class="tc-tm">22°</div><div class="tc-p">10%</div><div class="tc-h">湿55</div></div>
+        <div class="tc"><div class="tc-t">14:00</div><div class="tc-w">晴</div><div class="tc-tm">23°</div><div class="tc-p">15%</div><div class="tc-h">湿55</div></div>
+        <div class="tc"><div class="tc-t">15:00</div><div class="tc-w">薄曇</div><div class="tc-tm">23°</div><div class="tc-p">20%</div><div class="tc-h">湿60</div></div>
+        <div class="tc"><div class="tc-t">16:00</div><div class="tc-w">薄曇</div><div class="tc-tm">22°</div><div class="tc-p">20%</div><div class="tc-h">湿60</div></div>
+      </div>
+    </section>
+  </div>
+
+</div>
+</body>
+</html>

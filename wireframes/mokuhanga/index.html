@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mokuhanga — スコア別3パターン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;font-family:"Shippori Mincho",serif}
+  body{
+    margin:0;padding:32px 20px 64px;
+    background:#1a1612;color:#e8dcc4;
+  }
+  header{max-width:1600px;margin:0 auto 28px}
+  h1{margin:0 0 8px;font-size:24px;letter-spacing:.06em;font-weight:700}
+  p.lead{margin:0;color:#a89980;font-size:13px;line-height:1.8}
+  .grid{
+    max-width:1600px;margin:0 auto;
+    display:grid;gap:28px;grid-template-columns:1fr;
+  }
+  @media (min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .panel{
+    background:#23201b;border:1px solid #3a342a;
+    overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 6px 18px rgba(0,0,0,.5);
+  }
+  .panel__head{padding:14px 16px;border-bottom:1px solid #3a342a;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .panel__num{font-size:11px;color:#7a6c50;letter-spacing:.2em}
+  .panel__title{font-size:15px;font-weight:700;margin:0;letter-spacing:.06em}
+  .panel__title .stamp{display:inline-block;width:22px;height:22px;border:2px solid #9c2a26;color:#9c2a26;font-size:14px;font-weight:800;text-align:center;line-height:18px;margin-right:6px;letter-spacing:0;vertical-align:middle}
+  .panel__title .stamp.sumi{border-color:#a89980;color:#a89980}
+  .panel__open{font-size:11px;color:#a89980;text-decoration:none;border-bottom:1px solid #3a342a}
+  .panel__sub{font-size:11px;color:#7a6c50;padding:6px 16px 12px;line-height:1.7}
+  iframe{width:100%;height:1300px;border:0;background:#fff;display:block}
+  footer{max-width:1600px;margin:36px auto 0;color:#7a6c50;font-size:11px;line-height:1.8}
+</style>
+</head>
+<body>
+  <header>
+    <h1>Mokuhanga — スコア別 3パターン</h1>
+    <p class="lead">
+      和紙テクスチャ・墨・朱印で構成した、外干し判定アプリのデザイン。スコアの高低で「適／要／否」の朱印（不適時は墨印）を切り替え、判定の見出し・天候・配色も連動させる。<br />
+      日本語フォントは <strong>Shippori Mincho</strong> 一本に統一（Klee One・欧文セリフは不採用）。
+    </p>
+  </header>
+
+  <div class="grid">
+
+    <div class="panel">
+      <div class="panel__head">
+        <span class="panel__num">SCORE 70+</span>
+        <h2 class="panel__title"><span class="stamp">適</span>外干しに適す</h2>
+        <a class="panel__open" href="score-ok.html" target="_blank">単独</a>
+      </div>
+      <p class="panel__sub">東京都新宿区／晴／スコア100／朱印「適」</p>
+      <iframe src="score-ok.html" loading="lazy"></iframe>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <span class="panel__num">SCORE 40–69</span>
+        <h2 class="panel__title"><span class="stamp">注</span>外干し、注意</h2>
+        <a class="panel__open" href="score-conditional.html" target="_blank">単独</a>
+      </div>
+      <p class="panel__sub">神奈川県横浜市／曇時々小雨／スコア45／朱印「注」</p>
+      <iframe src="score-conditional.html" loading="lazy"></iframe>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <span class="panel__num">SCORE 0–39</span>
+        <h2 class="panel__title"><span class="stamp sumi">否</span>外干し、不適</h2>
+        <a class="panel__open" href="score-ng.html" target="_blank">単独</a>
+      </div>
+      <p class="panel__sub">東京都新宿区／雨／スコア20／墨印「否」（乾燥時間は参考値）</p>
+      <iframe src="score-ng.html" loading="lazy"></iframe>
+    </div>
+
+  </div>
+
+  <footer>
+    全パターン共通：日本語フォントは Shippori Mincho 一本に統一／絵文字（チェックマーク・気象アイコン）は不使用／天候は「晴／曇／雨」など漢字一文字で表現／数値は和文の数字でも視認性が確保できるようウェイト 800 を主体に組成。
+  </footer>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>05 Velvet Atelier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --velvet-1:#0d3a2a;--velvet-2:#0a2a1f;--velvet-3:#15533c;
+    --paper:#f5e9cf;--paper-2:#ecddc1;--ink:#1a1410;--mute:#7a6b50;
+    --gold:#c8a464;--gold-2:#9c7a3c;--bordeaux:#7a1f2a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:30px 0 60px;
+    font-family:"Shippori Mincho","Playfair Display",serif;
+    color:var(--ink);min-height:100vh;
+    background:
+      radial-gradient(ellipse 200px 150px at 25% 25%, rgba(255,220,150,.08), transparent 70%),
+      radial-gradient(ellipse 220px 160px at 75% 75%, rgba(0,0,0,.4), transparent 70%),
+      repeating-linear-gradient(0deg, transparent 0 1px, rgba(0,0,0,.05) 1px 2px),
+      repeating-linear-gradient(90deg, transparent 0 1px, rgba(0,0,0,.04) 1px 2px),
+      linear-gradient(135deg, var(--velvet-3), var(--velvet-1) 50%, var(--velvet-2));
+  }
+  .container{max-width:420px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:30px}
+
+  .hd{display:flex;justify-content:space-between;align-items:flex-end;color:var(--paper);padding-bottom:12px;border-bottom:1px solid var(--gold)}
+  .hd__loc{font-family:"Playfair Display";font-style:italic;font-weight:700;font-size:24px;color:var(--gold);letter-spacing:.02em}
+  .hd__sub{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--paper);opacity:.7;margin-top:2px;font-weight:500}
+  .hd__time{text-align:right;font-family:"Playfair Display";font-style:italic;font-size:15px;color:var(--paper)}
+  .hd__time small{display:block;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:2px;font-style:normal}
+
+  /* 紙＋刺繍ピン */
+  .sheet{position:relative;padding-top:14px}
+  .sheet::before{ /* 刺繍ピン（ボルドー） */
+    content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:18px;height:18px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #c83a4d, var(--bordeaux) 70%);
+    box-shadow:0 3px 6px rgba(0,0,0,.5), inset -2px -2px 3px rgba(0,0,0,.4);
+    z-index:3;
+  }
+  .card{
+    background:linear-gradient(180deg, var(--paper), var(--paper-2));
+    padding:24px 22px;
+    box-shadow:0 10px 24px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.3);
+    position:relative;
+    border:1px solid var(--gold-2);
+  }
+  .card::before, .card::after{ /* 金縁飾り */
+    content:"";position:absolute;width:30px;height:30px;
+    border:1px solid var(--gold-2);
+  }
+  .card::before{top:8px;left:8px;border-right:none;border-bottom:none}
+  .card::after{bottom:8px;right:8px;border-left:none;border-top:none}
+  .sheet:nth-of-type(1) .card{transform:rotate(-.6deg)}
+  .sheet:nth-of-type(3) .card{transform:rotate(.5deg)}
+
+  .eyebrow{font-family:"Playfair Display";font-style:italic;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--bordeaux);margin:0 0 10px;font-weight:500}
+  .card__title{margin:0 0 14px;font-family:"Cormorant Garamond";font-weight:600;font-size:22px;letter-spacing:.02em}
+
+  /* Verdict — リボンラベル */
+  .v-rank{font-family:"Playfair Display";font-style:italic;font-weight:700;font-size:32px;line-height:1.1;margin:0 0 10px}
+  .v-rank em{color:var(--bordeaux);font-style:italic}
+  .v-ribbon{
+    display:inline-block;position:relative;
+    padding:6px 22px 6px 16px;
+    background:linear-gradient(180deg, var(--bordeaux), #5a161e);
+    color:var(--paper);
+    font-family:"Playfair Display";font-weight:700;font-size:11px;letter-spacing:.45em;text-transform:uppercase;
+    box-shadow:0 2px 4px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.15);
+  }
+  .v-ribbon::after{
+    content:"";position:absolute;right:-10px;top:0;bottom:0;width:14px;
+    background:linear-gradient(180deg, var(--bordeaux), #5a161e);
+    clip-path:polygon(0 0,100% 50%,0 100%);
+    box-shadow:0 2px 4px rgba(0,0,0,.4);
+  }
+  .v-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:18px;border-top:1px solid var(--mute);padding-top:14px}
+  .v-score-label{font-family:"Playfair Display";font-style:italic;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--mute)}
+  .v-score-num{font-family:"Playfair Display";font-weight:900;font-size:64px;line-height:.9;color:var(--bordeaux);letter-spacing:-.02em}
+  .v-of{font-family:"Playfair Display";font-style:italic;font-size:13px;color:var(--mute);margin-left:4px}
+  .v-weather{text-align:right;font-family:"Cormorant Garamond";font-size:18px;font-weight:600}
+  .v-weather small{display:block;font-family:"Playfair Display";font-style:italic;font-size:11px;color:var(--mute);letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+
+  .v-advice{margin-top:14px;padding-top:12px;border-top:1px dashed var(--gold-2);display:flex;flex-direction:column;gap:10px}
+  .v-advice-item{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:baseline;font-size:13px;line-height:1.7}
+  .v-advice-item .mk{font-family:"Playfair Display";font-style:italic;color:var(--bordeaux);font-size:18px;font-weight:700}
+
+  .dry-row{
+    display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:baseline;
+    padding:10px 0;border-bottom:1px dotted var(--mute);font-size:13px;
+  }
+  .dry-row:last-of-type{border-bottom:none}
+  .dry-num{font-family:"Playfair Display";font-style:italic;font-size:14px;color:var(--bordeaux);width:24px;font-weight:700}
+  .dry-h{font-family:"Playfair Display";font-weight:900;font-size:24px;letter-spacing:-.01em}
+  .dry-h small{font-family:"Playfair Display";font-style:italic;font-size:11px;color:var(--mute);font-weight:500;margin-left:2px}
+  .dry-t{font-family:"Playfair Display";font-style:italic;font-size:12px;color:var(--mute)}
+  .dry-note{margin-top:10px;font-size:10px;color:var(--mute);font-style:italic;line-height:1.6}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--mute);border-left:1px solid var(--mute)}
+  .mt{padding:10px 12px;border-right:1px solid var(--mute);border-bottom:1px solid var(--mute)}
+  .mt-l{font-family:"Playfair Display";font-style:italic;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+  .mt-v{margin-top:4px;font-family:"Playfair Display";font-weight:900;font-size:24px;line-height:1;letter-spacing:-.01em}
+  .mt-s{font-family:"Cormorant Garamond";font-size:11px;color:var(--mute);margin-left:4px;font-weight:500}
+  .mt-note{grid-column:1/-1;font-size:10px;color:var(--mute);padding:6px 12px;border-right:none;font-style:italic;font-family:"Playfair Display"}
+
+  .sub-title{margin:18px 0 10px;display:flex;align-items:center;gap:12px}
+  .sub-title::before, .sub-title::after{content:"";flex:1;height:1px;background:var(--gold-2)}
+  .sub-title span{font-family:"Playfair Display";font-style:italic;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--bordeaux);font-weight:700}
+
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--mute);border-left:1px solid var(--mute)}
+  .tc{padding:10px 6px;border-right:1px solid var(--mute);border-bottom:1px solid var(--mute);text-align:center;display:flex;flex-direction:column;gap:4px}
+  .tc-t{font-family:"Playfair Display";font-style:italic;font-size:10px;letter-spacing:.2em;color:var(--mute)}
+  .tc-w{font-family:"Shippori Mincho";font-size:14px;font-weight:500}
+  .tc-tm{font-family:"Playfair Display";font-weight:900;font-size:22px;line-height:1}
+  .tc-p{font-family:"Playfair Display";font-style:italic;font-size:11px;color:var(--bordeaux);font-weight:700}
+  .tc-h{font-family:"Playfair Display";font-style:italic;font-size:10px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hd">
+    <div>
+      <div class="hd__loc">Lanvisor</div>
+      <div class="hd__sub">Tokyo / Shinjuku — Atelier Edition</div>
+    </div>
+    <div class="hd__time"><small>Updated</small>13:45</div>
+  </header>
+
+  <div class="sheet">
+    <section class="card">
+      <p class="eyebrow">Today's Verdict</p>
+      <h1 class="v-rank"><em>本日</em>、外干しに適す。</h1>
+      <span class="v-ribbon">Recommended</span>
+      <div class="v-row">
+        <div>
+          <div class="v-score-label">Score</div>
+          <span class="v-score-num">85</span><span class="v-of">/ 100</span>
+        </div>
+        <div class="v-weather"><small>Sky</small>晴 / Clear</div>
+      </div>
+      <div class="v-advice">
+        <div class="v-advice-item"><span class="mk">i.</span><span>適度な風があり、乾燥が促進されます。</span></div>
+        <div class="v-advice-item"><span class="mk">ii.</span><span>日差しが強く、外干しに最適な条件です。</span></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sheet">
+    <section class="card">
+      <p class="eyebrow">Dry Time</p>
+      <h2 class="card__title">乾燥時間の目安</h2>
+      <div>
+        <div class="dry-row"><span class="dry-num">i.</span><span>Tシャツ・薄手</span><span><span class="dry-h">1.7</span><small>h</small></span><span class="dry-t">15:25</span></div>
+        <div class="dry-row"><span class="dry-num">ii.</span><span>綿シャツ</span><span><span class="dry-h">2.2</span><small>h</small></span><span class="dry-t">15:55</span></div>
+        <div class="dry-row"><span class="dry-num">iii.</span><span>タオル</span><span><span class="dry-h">2.6</span><small>h</small></span><span class="dry-t">16:20</span></div>
+        <div class="dry-row"><span class="dry-num">iv.</span><span>シーツ</span><span><span class="dry-h">3.4</span><small>h</small></span><span class="dry-t">17:10</span></div>
+        <div class="dry-row"><span class="dry-num">v.</span><span>ジーンズ・厚手</span><span><span class="dry-h">4.3</span><small>h</small></span><span class="dry-t">18:00</span></div>
+        <div class="dry-row"><span class="dry-num">vi.</span><span>ニット・セーター</span><span><span class="dry-h">5.2</span><small>h</small></span><span class="dry-t">19:00</span></div>
+      </div>
+      <p class="dry-note">※ 素材・厚み・干し方によって異なります。</p>
+    </section>
+  </div>
+
+  <div class="sheet">
+    <section class="card">
+      <p class="eyebrow">Atmosphere</p>
+      <h2 class="card__title">現在の気象</h2>
+      <div class="metrics">
+        <div class="mt"><div class="mt-l">Temp / 気温</div><div class="mt-v">22°<span class="mt-s">体感 21°</span></div></div>
+        <div class="mt"><div class="mt-l">Humid / 湿度</div><div class="mt-v">55<span class="mt-s">%</span></div></div>
+        <div class="mt"><div class="mt-l">Wind / 風</div><div class="mt-v">5<span class="mt-s">m/s SW</span></div></div>
+        <div class="mt"><div class="mt-l">PoP / 降水</div><div class="mt-v">10<span class="mt-s">%</span></div></div>
+        <div class="mt"><div class="mt-l">UV</div><div class="mt-v">5</div></div>
+        <div class="mt"><div class="mt-l">Cloud / 雲量</div><div class="mt-v">30<span class="mt-s">%</span></div></div>
+        <div class="mt"><div class="mt-l">Sun / 日照</div><div class="mt-v">55<span class="mt-s">分/h</span></div></div>
+        <div class="mt"><div class="mt-l">Pollen / 花粉</div><div class="mt-v">やや低</div></div>
+        <p class="mt-note">※ 花粉は推定値です。</p>
+      </div>
+      <div class="sub-title"><span>Next 3 Hours</span></div>
+      <div class="timeline">
+        <div class="tc"><div class="tc-t">13:00</div><div class="tc-w">晴</div><div class="tc-tm">22°</div><div class="tc-p">10%</div><div class="tc-h">湿55</div></div>
+        <div class="tc"><div class="tc-t">14:00</div><div class="tc-w">晴</div><div class="tc-tm">23°</div><div class="tc-p">15%</div><div class="tc-h">湿55</div></div>
+        <div class="tc"><div class="tc-t">15:00</div><div class="tc-w">薄曇</div><div class="tc-tm">23°</div><div class="tc-p">20%</div><div class="tc-h">湿60</div></div>
+        <div class="tc"><div class="tc-t">16:00</div><div class="tc-w">薄曇</div><div class="tc-tm">22°</div><div class="tc-p">20%</div><div class="tc-h">湿60</div></div>
+      </div>
+    </section>
+  </div>
+
+</div>
+</body>
+</html>
