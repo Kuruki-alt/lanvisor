@@ -131,7 +131,41 @@ body {
   font-size: 24px;
 }
 
-/* ── アドバイスアラート ────────────────── */
+/* verdict カード内に内包するアドバイス領域 */
+.verdict__advice {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.verdict__advice-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.verdict__advice-item--region {
+  color: #0369a1;
+}
+.verdict__advice-icon {
+  flex-shrink: 0;
+}
+
+/* weather カード内のサブセクション見出し（タイムライン用） */
+.weather-card__subtitle {
+  margin: 16px 0 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ── アドバイスアラート（旧・独立カード用 / 互換のため残置） ─── */
 .advice {
   display: flex;
   flex-direction: column;

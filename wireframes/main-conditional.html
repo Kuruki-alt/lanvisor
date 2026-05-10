@@ -18,7 +18,7 @@
     <button class="header__refresh" aria-label="更新">⟳</button>
   </header>
 
-  <!-- 判定メインカード -->
+  <!-- ① 外干し判定（アドバイス内包） -->
   <section class="card verdict">
     <div class="verdict__rank">
       <span class="verdict__rank-icon">⚠️</span>
@@ -31,24 +31,57 @@
       <span class="verdict__weather-icon">🌥</span>
       <span>曇り 時々 小雨</span>
     </div>
-  </section>
-
-  <!-- アドバイスアラート -->
-  <section class="card">
-    <h2 class="card__title">アドバイス</h2>
-    <div class="advice">
-      <div class="advice__item">
-        <span class="advice__icon">🌧</span>
+    <div class="verdict__advice">
+      <div class="verdict__advice-item">
+        <span class="verdict__advice-icon">🌧</span>
         <span>小雨の可能性があります。雨宿りできる場所を確認して。</span>
       </div>
-      <div class="advice__item advice__item--region">
-        <span class="advice__icon">🌊</span>
+      <div class="verdict__advice-item verdict__advice-item--region">
+        <span class="verdict__advice-icon">🌊</span>
         <span>海沿いの地域のため、潮風の湿気で乾きにくい場合があります。風通しの良い場所を選んで。</span>
       </div>
     </div>
   </section>
 
-  <!-- 気象メトリクス -->
+  <!-- ② 乾燥時間目安 -->
+  <section class="card">
+    <h2 class="card__title">乾燥時間の目安</h2>
+    <div class="dry-list">
+      <div class="dry-row">
+        <span class="dry-row__name">Tシャツ・薄手</span>
+        <span class="dry-row__hours">4.7 h</span>
+        <span class="dry-row__finish">18:30 頃</span>
+      </div>
+      <div class="dry-row">
+        <span class="dry-row__name">綿シャツ</span>
+        <span class="dry-row__hours">5.8 h</span>
+        <span class="dry-row__finish">19:30 頃</span>
+      </div>
+      <div class="dry-row">
+        <span class="dry-row__name">タオル</span>
+        <span class="dry-row__hours">7.0 h</span>
+        <span class="dry-row__finish">20:45 頃</span>
+      </div>
+      <div class="dry-row">
+        <span class="dry-row__name">シーツ</span>
+        <span class="dry-row__hours">9.3 h</span>
+        <span class="dry-row__finish">23:00 頃</span>
+      </div>
+      <div class="dry-row">
+        <span class="dry-row__name">ジーンズ・厚手パンツ</span>
+        <span class="dry-row__hours">11.7 h</span>
+        <span class="dry-row__finish">翌 01:30 頃</span>
+      </div>
+      <div class="dry-row">
+        <span class="dry-row__name">ニット・セーター</span>
+        <span class="dry-row__hours">14.0 h</span>
+        <span class="dry-row__finish">翌 03:45 頃</span>
+      </div>
+    </div>
+    <p class="dry-list__note">※ 素材・厚み・干し方によって異なります。あくまで目安としてご参照ください。</p>
+  </section>
+
+  <!-- ③ 現在の気象（これから3時間 内包） -->
   <section class="card">
     <h2 class="card__title">現在の気象</h2>
     <div class="metrics">
@@ -86,11 +119,8 @@
       </div>
       <p class="metrics__note">※ 花粉情報は気象データと季節傾向から算出した推定値です。</p>
     </div>
-  </section>
 
-  <!-- タイムライン -->
-  <section class="card">
-    <h2 class="card__title">これから3時間</h2>
+    <h3 class="weather-card__subtitle">これから3時間</h3>
     <div class="timeline">
       <div class="timeline__cell">
         <div class="timeline__time">13時</div>
@@ -121,44 +151,6 @@
         <div class="timeline__hum">湿 78%</div>
       </div>
     </div>
-  </section>
-
-  <!-- 乾燥時間カード -->
-  <section class="card">
-    <h2 class="card__title">乾燥時間の目安</h2>
-    <div class="dry-list">
-      <div class="dry-row">
-        <span class="dry-row__name">Tシャツ・薄手</span>
-        <span class="dry-row__hours">4.7 h</span>
-        <span class="dry-row__finish">18:30 頃</span>
-      </div>
-      <div class="dry-row">
-        <span class="dry-row__name">綿シャツ</span>
-        <span class="dry-row__hours">5.8 h</span>
-        <span class="dry-row__finish">19:30 頃</span>
-      </div>
-      <div class="dry-row">
-        <span class="dry-row__name">タオル</span>
-        <span class="dry-row__hours">7.0 h</span>
-        <span class="dry-row__finish">20:45 頃</span>
-      </div>
-      <div class="dry-row">
-        <span class="dry-row__name">シーツ</span>
-        <span class="dry-row__hours">9.3 h</span>
-        <span class="dry-row__finish">23:00 頃</span>
-      </div>
-      <div class="dry-row">
-        <span class="dry-row__name">ジーンズ・厚手パンツ</span>
-        <span class="dry-row__hours">11.7 h</span>
-        <span class="dry-row__finish">翌 01:30 頃</span>
-      </div>
-      <div class="dry-row">
-        <span class="dry-row__name">ニット・セーター</span>
-        <span class="dry-row__hours">14.0 h</span>
-        <span class="dry-row__finish">翌 03:45 頃</span>
-      </div>
-    </div>
-    <p class="dry-list__note">※ 素材・厚み・干し方によって異なります。あくまで目安としてご参照ください。</p>
   </section>
 
 </div>
