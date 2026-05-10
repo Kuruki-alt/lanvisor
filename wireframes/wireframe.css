@@ -1,0 +1,311 @@
+/* 外干し判定アプリ ワイヤーフレーム共通スタイル
+   3バリエーション（OK / 条件付き / 非推奨）で共有 */
+
+:root {
+  --color-bg: #f4f5f7;
+  --color-card: #ffffff;
+  --color-border: #e5e7eb;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-rank-ok: #22c55e;
+  --color-rank-warn: #eab308;
+  --color-rank-ng: #ef4444;
+
+  --rank-color: var(--color-rank-ok);
+  --rank-bg-soft: #ecfdf5;
+}
+
+body[data-rank="warn"] {
+  --rank-color: var(--color-rank-warn);
+  --rank-bg-soft: #fefce8;
+}
+
+body[data-rank="ng"] {
+  --rank-color: var(--color-rank-ng);
+  --rank-bg-soft: #fef2f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px 0 32px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+    "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── ヘッダー ───────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 8px;
+}
+.header__location {
+  font-size: 16px;
+  font-weight: 600;
+}
+.header__updated {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.header__refresh {
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  border-radius: 999px;
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* ── カード共通 ────────────────────────── */
+.card {
+  background: var(--color-card);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.card__title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ── 判定メインカード ───────────────────── */
+.verdict {
+  border-left: 6px solid var(--rank-color);
+  background: linear-gradient(
+    180deg,
+    var(--rank-bg-soft) 0%,
+    var(--color-card) 60%
+  );
+}
+.verdict__rank {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--rank-color);
+}
+.verdict__rank-icon {
+  font-size: 28px;
+}
+.verdict__score {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.verdict__score-num {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--rank-color);
+  margin-right: 4px;
+}
+.verdict__weather {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+.verdict__weather-icon {
+  font-size: 24px;
+}
+
+/* verdict カード内に内包するアドバイス領域 */
+.verdict__advice {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.verdict__advice-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.verdict__advice-item--region {
+  color: #0369a1;
+}
+.verdict__advice-icon {
+  flex-shrink: 0;
+}
+
+/* weather カード内のサブセクション見出し（タイムライン用） */
+.weather-card__subtitle {
+  margin: 16px 0 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ── アドバイスアラート（旧・独立カード用 / 互換のため残置） ─── */
+.advice {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.advice__item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--rank-bg-soft);
+  border: 1px solid var(--color-border);
+  font-size: 13px;
+}
+.advice__item--region {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+}
+.advice__icon {
+  flex-shrink: 0;
+}
+
+/* ── 気象メトリクス ───────────────────── */
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.metric {
+  background: #f9fafb;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.metric__label {
+  font-size: 11px;
+  color: var(--color-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.metric__value {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.metric__sub {
+  font-size: 11px;
+  color: var(--color-muted);
+  margin-left: 4px;
+  font-weight: 400;
+}
+.metrics__note {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  color: var(--color-muted);
+  padding: 4px 4px 0;
+}
+
+/* ── タイムライン（横スクロール） ─────── */
+.timeline {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+.timeline__cell {
+  flex: 0 0 84px;
+  background: #f9fafb;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.timeline__time {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.timeline__icon {
+  font-size: 22px;
+}
+.timeline__temp {
+  font-size: 14px;
+  font-weight: 600;
+}
+.timeline__pop {
+  font-size: 11px;
+  color: #2563eb;
+}
+.timeline__hum {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+/* ── 乾燥時間カード ───────────────────── */
+.dry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dry-row {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px;
+  border-bottom: 1px dashed var(--color-border);
+  font-size: 13px;
+}
+.dry-row:last-child {
+  border-bottom: none;
+}
+.dry-row__name {
+  font-weight: 500;
+}
+.dry-row__hours {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.dry-row__finish {
+  text-align: right;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+.dry-list__note {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+/* タブレット以上で横幅を少し広げる程度にとどめる
+   （モバイルファーストの確認が主目的のため大きく崩さない） */
+@media (min-width: 768px) {
+  .container {
+    max-width: 460px;
+  }
+}

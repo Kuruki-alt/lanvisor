@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>外干し判定ワイヤーフレーム ｜ ❌ 外干し非推奨</title>
+<link rel="stylesheet" href="wireframe.css" />
+</head>
+<body data-rank="ng">
+<div class="container">
+
+  <!-- ヘッダー -->
+  <header class="header">
+    <div>
+      <div class="header__location">📍 東京都 新宿区</div>
+      <div class="header__updated">最終更新: 13:45</div>
+    </div>
+    <button class="header__refresh" aria-label="更新">⟳</button>
+  </header>
+
+  <!-- ① 外干し判定（アドバイス内包） -->
+  <section class="card verdict">
+    <div class="verdict__rank">
+      <span class="verdict__rank-icon">❌</span>
+      <span>外干し非推奨</span>
+    </div>
+    <div class="verdict__score">
+      <span class="verdict__score-num">25</span>/ 100点
+    </div>
+    <div class="verdict__weather">
+      <span class="verdict__weather-icon">🌧</span>
+      <span>雨</span>
+    </div>
+    <div class="verdict__advice">
+      <div class="verdict__advice-item">
+        <span class="verdict__advice-icon">☔</span>
+        <span>3時間以内に雨が予想されます。外干しは避けましょう。</span>
+      </div>
+      <div class="verdict__advice-item">
+        <span class="verdict__advice-icon">💧</span>
+        <span>湿度が高く乾きにくい状態です。乾燥時間が長めになります。</span>
+      </div>
+      <div class="verdict__advice-item">
+        <span class="verdict__advice-icon">💨</span>
+        <span>適度な風があり、乾燥が促進されます。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 乾燥時間目安（非推奨時は参考値） -->
+  <section class="card">
+    <h2 class="card__title">乾燥時間の目安（参考）</h2>
+    <div class="dry-list">
+      <div class="dry-row">
+        <span class="dry-row__name">Tシャツ・薄手</span>
+        <span class="dry-row__hours">12.3 h</span>
+        <span class="dry-row__finish">翌 02:00 頃</span>
+      </div>
+      <div class="dry-row">
+        <span class="dry-row__name">綿シャツ</span>
+        <span class="dry-row__hours">15.5 h</span>
+        <span class="dry-row__finish">翌 05:15 頃</span>
+      </div>
+      <div class="dry-row">
+        <span class="dry-row__name">タオル</span>
+        <span class="dry-row__hours">18.5 h</span>
+        <span class="dry-row__finish">翌 08:15 頃</span>
+      </div>
+      <div class="dry-row">
+        <span class="dry-row__name">シーツ</span>
+        <span class="dry-row__hours">24.7 h</span>
+        <span class="dry-row__finish">翌々日 14:30 頃</span>
+      </div>
+      <div class="dry-row">
+        <span class="dry-row__name">ジーンズ・厚手パンツ</span>
+        <span class="dry-row__hours">30.9 h</span>
+        <span class="dry-row__finish">翌々日 20:40 頃</span>
+      </div>
+      <div class="dry-row">
+        <span class="dry-row__name">ニット・セーター</span>
+        <span class="dry-row__hours">37.0 h</span>
+        <span class="dry-row__finish">3日後 02:45 頃</span>
+      </div>
+    </div>
+    <p class="dry-list__note">※ 外干し非推奨のため参考値です。素材・厚み・干し方によって異なります。室内干し・乾燥機の利用も検討してください。</p>
+  </section>
+
+  <!-- ③ 現在の気象（これから3時間 内包） -->
+  <section class="card">
+    <h2 class="card__title">現在の気象</h2>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric__label">🌡 気温</div>
+        <div class="metric__value">14℃<span class="metric__sub">体感 12℃</span></div>
+      </div>
+      <div class="metric">
+        <div class="metric__label">💧 湿度</div>
+        <div class="metric__value">85%</div>
+      </div>
+      <div class="metric">
+        <div class="metric__label">💨 風</div>
+        <div class="metric__value">5 m/s<span class="metric__sub">南西</span></div>
+      </div>
+      <div class="metric">
+        <div class="metric__label">☔ 降水確率</div>
+        <div class="metric__value">85%</div>
+      </div>
+      <div class="metric">
+        <div class="metric__label">☀ UV指数</div>
+        <div class="metric__value">0</div>
+      </div>
+      <div class="metric">
+        <div class="metric__label">☁ 雲量</div>
+        <div class="metric__value">100%</div>
+      </div>
+      <div class="metric">
+        <div class="metric__label">🌞 日照</div>
+        <div class="metric__value">0 分/h</div>
+      </div>
+      <div class="metric">
+        <div class="metric__label">🌸 花粉（推定）</div>
+        <div class="metric__value">低</div>
+      </div>
+      <p class="metrics__note">※ 花粉情報は気象データと季節傾向から算出した推定値です。</p>
+    </div>
+
+    <h3 class="weather-card__subtitle">これから3時間</h3>
+    <div class="timeline">
+      <div class="timeline__cell">
+        <div class="timeline__time">13時</div>
+        <div class="timeline__icon">🌧</div>
+        <div class="timeline__temp">14℃</div>
+        <div class="timeline__pop">☔ 85%</div>
+        <div class="timeline__hum">湿 85%</div>
+      </div>
+      <div class="timeline__cell">
+        <div class="timeline__time">14時</div>
+        <div class="timeline__icon">🌧</div>
+        <div class="timeline__temp">14℃</div>
+        <div class="timeline__pop">☔ 90%</div>
+        <div class="timeline__hum">湿 88%</div>
+      </div>
+      <div class="timeline__cell">
+        <div class="timeline__time">15時</div>
+        <div class="timeline__icon">🌧</div>
+        <div class="timeline__temp">13℃</div>
+        <div class="timeline__pop">☔ 95%</div>
+        <div class="timeline__hum">湿 90%</div>
+      </div>
+      <div class="timeline__cell">
+        <div class="timeline__time">16時</div>
+        <div class="timeline__icon">🌧</div>
+        <div class="timeline__temp">13℃</div>
+        <div class="timeline__pop">☔ 95%</div>
+        <div class="timeline__hum">湿 92%</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
