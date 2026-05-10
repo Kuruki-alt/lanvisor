@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>外干し判定アプリ ワイヤーフレーム一覧</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: #1f2937;
+    color: #f9fafb;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+      "Yu Gothic UI", "Meiryo", sans-serif;
+  }
+  header {
+    max-width: 1400px;
+    margin: 0 auto 24px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 22px;
+  }
+  p.lead {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  p.lead a { color: #93c5fd; }
+  .grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 1100px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .panel {
+    background: #0f172a;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+  }
+  .panel__head {
+    padding: 12px 16px;
+    border-bottom: 1px solid #334155;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .panel__title {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+  }
+  .panel__title .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .panel__title.ok .dot   { background: #22c55e; }
+  .panel__title.warn .dot { background: #eab308; }
+  .panel__title.ng .dot   { background: #ef4444; }
+  .panel__open {
+    color: #93c5fd;
+    text-decoration: none;
+    font-size: 12px;
+  }
+  .panel__open:hover { text-decoration: underline; }
+  iframe {
+    width: 100%;
+    height: 1280px;
+    border: 0;
+    background: #f4f5f7;
+    display: block;
+  }
+  .footnote {
+    max-width: 1400px;
+    margin: 24px auto 0;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .footnote ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>外干し判定アプリ ワイヤーフレーム一覧</h1>
+    <p class="lead">
+      要件定義書（<code>docs/requirements-definition.md</code>）に基づく、判定ランク別のメイン画面モックです。<br />
+      モバイルファースト（375〜420px幅）で設計しています。各パネルをクリックすると個別ページが開きます。
+    </p>
+  </header>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="panel__head">
+        <h2 class="panel__title ok"><span class="dot"></span>外干しOK（スコア 70点以上）</h2>
+        <a class="panel__open" href="main-ok.html" target="_blank" rel="noopener">単独で開く ↗</a>
+      </div>
+      <iframe src="main-ok.html" title="外干しOK"></iframe>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h2 class="panel__title warn"><span class="dot"></span>条件付きOK（40〜69点）</h2>
+        <a class="panel__open" href="main-conditional.html" target="_blank" rel="noopener">単独で開く ↗</a>
+      </div>
+      <iframe src="main-conditional.html" title="条件付きOK"></iframe>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h2 class="panel__title ng"><span class="dot"></span>外干し非推奨（39点以下）</h2>
+        <a class="panel__open" href="main-ng.html" target="_blank" rel="noopener">単独で開く ↗</a>
+      </div>
+      <iframe src="main-ng.html" title="外干し非推奨"></iframe>
+    </div>
+  </div>
+
+  <div class="footnote">
+    <strong>備考</strong>
+    <ul>
+      <li>表示中の数値・地名・時刻はすべてダミーデータです。実装フェーズで Open-Meteo / Nominatim API から取得した実値に差し替えます。</li>
+      <li>ローディング画面・エラー画面は本ワイヤーフレームの対象外です。必要になり次第、別途追加します。</li>
+      <li>本番 <code>index.html</code> はプロジェクトルート直下に作成予定。本ディレクトリ <code>wireframes/</code> は設計レビュー用の補助資料です。</li>
+    </ul>
+  </div>
+</body>
+</html>
