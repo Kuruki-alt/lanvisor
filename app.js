@@ -488,6 +488,14 @@ function render(d) {
    11. API クライアント
    ============================================================ */
 
+// 緯度経度を小数点1位で丸める。第三者APIに送る前に精度を粗くし、
+// 約 11km 四方の格子に量子化することでプライバシーを保護する。
+// Open-Meteo の気象格子（10km前後）と同等の粗さなのでスコアに影響しない。
+// 都道府県は確実に維持され、市区町村は境界付近で隣接地に振れることがある。
+function roundCoord(v) {
+  return Math.round(v * 10) / 10;
+}
+
 // Geolocation API
 function getCoords() {
   return new Promise((resolve, reject) => {
@@ -496,7 +504,10 @@ function getCoords() {
       return;
     }
     navigator.geolocation.getCurrentPosition(
-      (pos) => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
+      (pos) => resolve({
+        lat: roundCoord(pos.coords.latitude),
+        lon: roundCoord(pos.coords.longitude),
+      }),
       (err) => reject(err),
       { timeout: 12000, maximumAge: 5 * 60 * 1000, enableHighAccuracy: false }
     );
@@ -631,7 +642,7 @@ async function bootstrap() {
       cachedCoords = await getCoords();
     } catch (err) {
       console.warn('位置情報取得に失敗。東京都新宿区にフォールバック:', err);
-      cachedCoords = { lat: 35.6938, lon: 139.7034 };
+      cachedCoords = { lat: 35.7, lon: 139.7 };
       cachedLocation = { prefecture: '東京都', city: '新宿区' };
     }
   }
